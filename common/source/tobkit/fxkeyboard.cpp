@@ -112,7 +112,7 @@ using namespace tobkit;
 
 /* ===================== PUBLIC ===================== */
 
-FXKeyboard::FXKeyboard(u8 _x, u8 _y, u16 *_char_base, u16 *_map_base,
+FXKeyboard::FXKeyboard(u16 _x, u16 _y, u16 *_char_base, u16 *_map_base,
                        Screen *_screen, void (*_onFxKeypress)(u8 pressedValue),
                        bool _visible)
     : Widget(_x, _y, FXKEYBOARD_WIDTH + 4, FXKEYBOARD_HEIGHT, _screen,
@@ -331,7 +331,7 @@ void FXKeyboard::drawCaption(void)
 
 void FXKeyboard::drawButtonLabel(u8 key, u8 cat, bool visible)
 {
-	u8 xpos = key * FXBUTTON_WIDTH + 3;
+	u16 xpos = key * FXBUTTON_WIDTH + 3;
 	u16 col = theme->col_fxkeyboard_btn_label;
 	u16 smallcol1 = theme->col_fxkeyboard_minilabel_x;
 	u16 smallcol2 = theme->col_fxkeyboard_minilabel_y;
@@ -432,7 +432,7 @@ void FXKeyboard::draw(void)
 
 		for (col = 0; col < 3; ++col) {
 			for (row = 0; row < FXKEYBOARD_HEIGHT_TILES; ++row) {
-				u8 pos = (row * FXKEYBOARD_WIDTH_TILES) + tile_pos_x + col;
+				u16 pos = (row * FXKEYBOARD_WIDTH_TILES) + tile_pos_x + col;
 				fxkb_map[pos] =
 				    buttontiles[row + (col * FXKEYBOARD_HEIGHT_TILES)];
 			}
@@ -458,7 +458,7 @@ void FXKeyboard::draw(void)
 
 		for (col = 0; col < 2; ++col) {
 			for (row = 0; row < FXKEYBOARD_HEIGHT_TILES; ++row) {
-				u8 pos = (row * FXKEYBOARD_WIDTH_TILES) +
+				u16 pos = (row * FXKEYBOARD_WIDTH_TILES) +
 				         ((NUM_FXKEYS / 2) * 3) + col;
 				fxkb_map[pos] = oddend[row + (col * FXKEYBOARD_HEIGHT_TILES)];
 			}
