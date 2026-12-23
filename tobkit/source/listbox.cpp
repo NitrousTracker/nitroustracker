@@ -427,7 +427,7 @@ void ListBox::draw(void)
 			drawString(numberstr, 2, ROW_HEIGHT * i + 2,
 			           scrollpos + i == activeelement
 			               ? theme->col_text_lb_highlight
-			               : theme->col_text_lb);
+						   : theme->col_text_lb);
 		}
 
 		contentoffset = COUNTER_WIDTH;

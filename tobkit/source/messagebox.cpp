@@ -32,8 +32,8 @@ using namespace tobkit;
 // Takes a list of alternating button captions and callbacks
 MessageBox::MessageBox(Screen *_screen, const char *message, u8 n_buttons, ...)
     : Widget((_screen->getWidth() - MB_MIN_WIDTH) / 2,
-             (_screen->getHeight() - MB_HEIGHT) / 2, MB_MIN_WIDTH, MB_HEIGHT,
-             _screen),
+	         (_screen->getHeight() - MB_HEIGHT) / 2, MB_MIN_WIDTH, MB_HEIGHT,
+	         _screen),
       n_buttons(n_buttons)
 {
 	msg = ntxm_cstrdup(message);

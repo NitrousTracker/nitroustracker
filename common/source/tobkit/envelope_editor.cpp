@@ -52,7 +52,7 @@ EnvelopeEditor::EnvelopeEditor(u16 _x, u16 _y, u16 _width, u16 _height,
       active_point(0), sustain(false), sustain_point_index(0), zoom_level(0),
       buttonstate(0), scrollthingypos(0),
       scrollthingyheight(width - 2 * SCROLLBUTTON_HEIGHT - ZOOM_BUTTONS_MARGIN +
-                         2),
+	                     2),
       pen_x_on_scrollthingy(0), scrollpos(0), draw_mode(false)
 {
 	points_x = (u16 *)ntxm_ccalloc(1, _max_points * sizeof(u16));
@@ -243,7 +243,7 @@ void EnvelopeEditor::penMove(u16 px, u16 py)
 				                                last_dy * last_dy)); /* 20.12 */
 				s16 angle = angleToDegrees(
 				    acosLerp(divf32(inttof32(last_dx * dx + last_dy * dy),
-				                    mulf32(last_len, len))));
+					                mulf32(last_len, len))));
 
 				if (angle < DRAW_NEW_POINT_ANGLE) {
 					// Take the point with you

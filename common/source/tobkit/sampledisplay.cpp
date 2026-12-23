@@ -55,7 +55,7 @@ SampleDisplay::SampleDisplay(u16 _x, u16 _y, u16 _width, u16 _height,
       pen_on_scroll_right(false), pen_on_scrollthingy(false),
       pen_on_scrollbar(false), scrollthingypos(0),
       scrollthingywidth(width - 2 * SCROLLBUTTON_HEIGHT - ZOOM_BUTTONS_MARGIN +
-                        2),
+	                    2),
       pen_x_on_scrollthingy(0), zoom_level(0), scrollpos(0),
       offset_guide_pos(-1), snap_to_zero_crossings(true), draw_mode(false)
 {
@@ -244,8 +244,8 @@ void SampleDisplay::penMove(u16 px, u16 py)
 	} else if (pen_on_scrollthingy) {
 		scrollthingypos =
 		    ntxm_clamp(px - x - pen_x_on_scrollthingy - SCROLLBUTTON_HEIGHT, 0,
-		               width - 2 * SCROLLBUTTON_HEIGHT - ZOOM_BUTTONS_MARGIN +
-		                   2 - scrollthingywidth);
+			           width - 2 * SCROLLBUTTON_HEIGHT - ZOOM_BUTTONS_MARGIN +
+			               2 - scrollthingywidth);
 
 		u32 window_width = width - 2;
 		u32 disp_width = window_width << zoom_level;
@@ -512,7 +512,7 @@ void SampleDisplay::drawLoopHandles(void)
 	u16 loop_start_pos = smp == 0 ? 0 : sampleToPixel(smp->getLoopStart());
 	u16 loop_end_pos =
 	    smp == 0 ? 0
-	             : sampleToPixel(smp->getLoopStart() + smp->getLoopLength());
+		         : sampleToPixel(smp->getLoopStart() + smp->getLoopLength());
 
 	oamSub.oamMemory[SPR_LOOPHANDLE_1_L].x = loop_start_pos + x - 6;
 	oamSub.oamMemory[SPR_LOOPHANDLE_1_R].x = loop_start_pos + x - 6 + 8 - 1;

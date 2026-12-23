@@ -400,7 +400,7 @@ void PatternView::draw(void)
 			drawHexByte(realrow, 1, i * PV_CELL_HEIGHT + 2,
 			            realrow % lines_per_beat == 0
 			                ? theme->col_pv_left_numbers_highlight
-			                : theme->col_pv_left_numbers);
+							: theme->col_pv_left_numbers);
 		}
 	}
 

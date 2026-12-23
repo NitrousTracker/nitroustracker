@@ -49,11 +49,13 @@ Settings::Settings(char *launch_path, bool use_fat)
 	if (launch_path != NULL) {
 #if defined(NT_PLATFORM_NDS)
 		if (launch_path[0] == '/') {
-			snprintf(launchpath, SETTINGS_FILENAME_LEN, "%s%s", fatGetDefaultDrive(), launch_path + 1);
+			snprintf(launchpath, SETTINGS_FILENAME_LEN, "%s%s",
+			         fatGetDefaultDrive(), launch_path + 1);
 		} else
 #elif defined(NT_PLATFORM_3DS)
 		if (launch_path[0] == '/') {
-			snprintf(launchpath, SETTINGS_FILENAME_LEN, SETTINGS_ROOT_PATH "%s", launch_path + 1);
+			snprintf(launchpath, SETTINGS_FILENAME_LEN, SETTINGS_ROOT_PATH "%s",
+			         launch_path + 1);
 		} else
 #endif
 			strlcpy(launchpath, launch_path, SETTINGS_FILENAME_LEN);
@@ -70,7 +72,10 @@ Settings::Settings(char *launch_path, bool use_fat)
 	configpath[0] = '\0';
 
 	int launchpathlen = strlen(launchpath);
-	snprintf(songpath, SETTINGS_FILENAME_LEN, (launchpathlen && launchpath[launchpathlen - 1] == '/') ? "%s" : "%s/", launchpath);
+	snprintf(songpath, SETTINGS_FILENAME_LEN,
+	         (launchpathlen && launchpath[launchpathlen - 1] == '/') ? "%s"
+	                                                                 : "%s/",
+	         launchpath);
 	songpath[SETTINGS_FILENAME_LEN - 1] = '\0';
 
 	strcpy(samplepath, songpath);
@@ -280,12 +285,14 @@ bool Settings::write(void)
 	boolToString(sample_preview, prevstring);
 	boolToString(stereo_output, stereostring);
 	boolToString(freq_47khz, freqstring);
-	fprintf(conf,
-	        "Samplepath = %s\nSongpath = %s\nInstrumentpath = %s\nThemepath = %s\n"
-	        "Handedness = %s\nSample Preview = %s\nStereo Output = %s\n47kHz Output = "
-	        "%s\nLines Per Beat = %d\n",
-	        samplepath, songpath, instpath, themepath, hstring, prevstring, stereostring,
-	        freqstring, lines_per_beat);
+	fprintf(
+	    conf,
+	    "Samplepath = %s\nSongpath = %s\nInstrumentpath = %s\nThemepath = %s\n"
+	    "Handedness = %s\nSample Preview = %s\nStereo Output = %s\n47kHz "
+		"Output = "
+	    "%s\nLines Per Beat = %d\n",
+	    samplepath, songpath, instpath, themepath, hstring, prevstring,
+	    stereostring, freqstring, lines_per_beat);
 	fclose(conf);
 	return true;
 }

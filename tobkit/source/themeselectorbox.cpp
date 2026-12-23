@@ -42,11 +42,11 @@ ThemeSelectorBox::ThemeSelectorBox(Screen *_screen, void (*_onSelect)(File),
                                    void (*_onTypeChange)(int))
     : Widget((_screen->getWidth() - THEMESELBOX_WIDTH) / 2,
 #if defined(NT_PLATFORM_NDS)
-             153 - THEMESELBOX_HEIGHT,
+	         153 - THEMESELBOX_HEIGHT,
 #else
-             (_screen->getHeight() - THEMESELBOX_HEIGHT) / 2,
+	         (_screen->getHeight() - THEMESELBOX_HEIGHT) / 2,
 #endif
-             THEMESELBOX_WIDTH, THEMESELBOX_HEIGHT, _screen),
+	         THEMESELBOX_WIDTH, THEMESELBOX_HEIGHT, _screen),
       changingtype(false)
 {
 	title = "choose a theme";

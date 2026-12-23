@@ -38,8 +38,8 @@ using namespace tobkit;
 NormalizeBox::NormalizeBox(Screen *_screen, void (*_onOk)(void),
                            void (*_onAuto)(void), void (*_onCancel)(void))
     : Widget((_screen->getWidth() - NORMALIZEBOX_WIDTH) / 2,
-             (_screen->getHeight() - NORMALIZEBOX_HEIGHT) / 2,
-             NORMALIZEBOX_WIDTH, NORMALIZEBOX_HEIGHT, _screen),
+	         (_screen->getHeight() - NORMALIZEBOX_HEIGHT) / 2,
+	         NORMALIZEBOX_WIDTH, NORMALIZEBOX_HEIGHT, _screen),
       onOk(_onOk), onAuto(_onAuto), onCancel(_onCancel)
 {
 	title = "adjust amplitude";

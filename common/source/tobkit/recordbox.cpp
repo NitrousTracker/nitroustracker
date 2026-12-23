@@ -42,8 +42,8 @@ RecordBox::RecordBox(Screen *_screen, void (*_onOk)(void),
                      void (*_onCancel)(void), Sample *_sample,
                      Instrument *_instrument, u8 _smpidx)
     : Widget((_screen->getWidth() - RECORDBOX_WIDTH) / 2,
-             (_screen->getHeight() - RECORDBOX_HEIGHT) / 2, RECORDBOX_WIDTH,
-             RECORDBOX_HEIGHT, _screen, true),
+	         (_screen->getHeight() - RECORDBOX_HEIGHT) / 2, RECORDBOX_WIDTH,
+	         RECORDBOX_HEIGHT, _screen, true),
       recording(false), btndown(false), onOk(_onOk), onCancel(_onCancel),
       sample(_sample), instrument(_instrument), smpidx(_smpidx),
       sound_data(NULL)

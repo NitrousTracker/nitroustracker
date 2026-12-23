@@ -41,8 +41,8 @@ Typewriter::Typewriter(const char *_msg, u16 *_char_base, u16 *_map_base,
                        u8 _palette_offset, Screen *_screen, vu16 *_trans_reg_x,
                        vu16 *_trans_reg_y, bool _is_file_name)
     : Widget((_screen->getWidth() - TW_WIDTH) / 2,
-             (_screen->getHeight() - TW_HEIGHT) / 2 - 15, TW_WIDTH, TW_HEIGHT,
-             _screen),
+	         (_screen->getHeight() - TW_HEIGHT) / 2 - 15, TW_WIDTH, TW_HEIGHT,
+	         _screen),
       char_base(_char_base), map_base(_map_base),
       palette_offset(_palette_offset), kx(x + TW_TILE_X), ky(y + TW_TILE_Y),
       mode(TYPEWRITER_MODE_NORMAL), trans_reg_x(_trans_reg_x),
@@ -115,7 +115,7 @@ void Typewriter::genPal(void)
 	    theme->col_outline,
 	    theme->col_typewriter_mod_key_label,
 	    (is_file_name ? theme->col_typewriter_disabled_key
-	                  : theme->col_typewriter_key)
+		              : theme->col_typewriter_key)
 	};
 
 	memcpy(&typewriterPal[1], tw_themecols, 7 * sizeof(u16));
@@ -290,7 +290,7 @@ void Typewriter::setTheme(Theme *theme_, u16 bgcolor_)
 	for (int i = 0; i < 16; i++) {
 		BG_PALETTE_SUB[palette_offset * 16 + 16 + i] =
 		    (i == 1 || i == 2 || i == 7) ? theme->col_typewriter_pressed_key
-		                                 : theme->col_typewriter_bg;
+			                             : theme->col_typewriter_bg;
 	}
 #endif
 }

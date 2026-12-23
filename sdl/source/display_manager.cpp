@@ -67,14 +67,14 @@ DisplayManager::DisplayManager(int width, int height, float _scale,
 	if (multiWindow) {
 		windowTop =
 		    SDL_CreateWindow("NitrousTracker A", (int)(scale * widthTop),
-		                     (int)(scale * heightTop), 0);
+			                 (int)(scale * heightTop), 0);
 		windowBottom =
 		    SDL_CreateWindow("NitrousTracker B", (int)(scale * widthBottom),
-		                     (int)(scale * heightBottom), 0);
+			                 (int)(scale * heightBottom), 0);
 	} else {
 		windowTop =
 		    SDL_CreateWindow("NitrousTracker", (int)(scale * getMaxWidth()),
-		                     (int)(scale * (heightTop + heightBottom)), 0);
+			                 (int)(scale * (heightTop + heightBottom)), 0);
 		windowBottom = windowTop;
 	}
 
@@ -85,7 +85,7 @@ DisplayManager::DisplayManager(int width, int height, float _scale,
 
 	textureTop =
 	    SDL_CreateTexture(rendererTop, SDL_PIXELFORMAT_ABGR1555,
-	                      SDL_TEXTUREACCESS_STREAMING, widthTop, heightTop);
+		                  SDL_TEXTUREACCESS_STREAMING, widthTop, heightTop);
 	textureBottom = SDL_CreateTexture(rendererBottom, SDL_PIXELFORMAT_ABGR1555,
 	                                  SDL_TEXTUREACCESS_STREAMING, widthBottom,
 	                                  heightBottom);

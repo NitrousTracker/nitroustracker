@@ -453,7 +453,7 @@ void handleNoteFill(u8 note)
 				*fill->ptr(chn - sel_x1, row - sel_y1) =
 				    getChangedNote(song->getPattern(song->getPotEntry(
 				                       state->potpos))[chn][row],
-				                   note);
+					               note);
 		action_buffer->add(song, new MultipleCellSetAction(
 		                             state, sel_x1, sel_y1, fill, false));
 	}
@@ -2318,8 +2318,8 @@ void handleInPlaceTranspose(s32 direction, bool wide)
 		transpose_amount *=
 		    (pv->getComponentNavOffset() == PV_COMPONENT_NOTE
 		         ? 12
-		         : (pv->getComponentNavOffset() == PV_COMPONENT_EFFECT ? 1
-		                                                               : 16));
+				 : (pv->getComponentNavOffset() == PV_COMPONENT_EFFECT ? 1
+				                                                       : 16));
 	Cell cell = song->getPattern(song->getPotEntry(
 	    state->potpos))[state->channel][state->getCursorRow()];
 	switch (pv->getComponentNavOffset()) {
@@ -2707,7 +2707,7 @@ void showTypewriterForFilename(void)
 {
 	showTypewriter(
 	    {"filename", labelFilename->getCaption(), handleTypewriterFilenameOk,
-	     clearTypewriterText, deleteTypewriter, true});
+		 clearTypewriterText, deleteTypewriter, true});
 }
 
 void handleTypewriterNewFolderOk(const char *text)
@@ -2725,7 +2725,7 @@ void showTypewriterForNewFolder(void)
 {
 	showTypewriter(
 	    {"dir name", "", handleTypewriterNewFolderOk, clearTypewriterText,
-	     deleteTypewriter, true});
+		 deleteTypewriter, true});
 }
 
 void handleTypewriterInstnameOk(const char *text)
@@ -2745,8 +2745,8 @@ void showTypewriterForInstRename(void)
 
 	showTypewriter(
 	    {"inst name", lbinstruments->get(lbinstruments->getidx()),
-	     handleTypewriterInstnameOk, clearTypewriterText, deleteTypewriter,
-	     false});
+		 handleTypewriterInstnameOk, clearTypewriterText, deleteTypewriter,
+		 false});
 }
 
 void handleTypewriterSongnameOk(const char *text)
@@ -2760,7 +2760,7 @@ void showTypewriterForSongRename(void)
 {
 	showTypewriter(
 	    {"song name", song->getName(), handleTypewriterSongnameOk,
-	     clearTypewriterText, deleteTypewriter, false});
+		 clearTypewriterText, deleteTypewriter, false});
 }
 
 void handleTypewriterSampleOk(const char *text)
@@ -2796,8 +2796,8 @@ void showTypewriterForSampleRename(void)
 
 	showTypewriter(
 	    {"sample name", lbsamples->get(lbsamples->getidx()),
-	     handleTypewriterSampleOk, clearTypewriterText, deleteTypewriter,
-	     false});
+		 handleTypewriterSampleOk, clearTypewriterText, deleteTypewriter,
+		 false});
 }
 
 void handleRecordSampleOK(void)
@@ -2870,7 +2870,7 @@ void handleRecordSample(void)
 
 	recordbox =
 	    new RecordBox(sub_screen, handleRecordSampleOK,
-	                  handleRecordSampleCancel, smp, inst, state->sample);
+		              handleRecordSampleCancel, smp, inst, state->sample);
 
 	gui->registerOverlayWidget(recordbox, PlatformKey_A | PlatformKey_B,
 	                           SUB_SCREEN);
@@ -3160,8 +3160,8 @@ void handlePaste(void)
 				clipboard->paste(new_i, 0, 0);
 				action_buffer->add(
 				    song, new MultipleCellSetAction(state, state->channel,
-				                                    state->getCursorRow(),
-				                                    new_i, true));
+					                                state->getCursorRow(),
+					                                new_i, true));
 				delete new_i;
 			}
 		} else {
@@ -3946,7 +3946,7 @@ __attribute__((optimize("-Os"))) void setupGUI(bool dldi_enabled)
 
 	pixmaplogo =
 	    new GradientIcon(midbar_x + midbar_gap, 1, 80, 17,
-	                     (const u32 *)nitrotracker_logo_raw, sub_screen);
+		                 (const u32 *)nitrotracker_logo_raw, sub_screen);
 	pixmaplogo->registerPushCallback(showAboutBox);
 
 	int tabbox_endx = (140 * sub_screen->getWidth()) >> 8;
@@ -4048,7 +4048,7 @@ __attribute__((optimize("-Os"))) void setupGUI(bool dldi_enabled)
 
 		buttonnewfolder =
 		    new BitButton(fileselector_width + 24, below_fileselector_y1, 14,
-		                  14, sub_screen, icon_new_folder_raw, 8, 8, 3, 3);
+			              14, sub_screen, icon_new_folder_raw, 8, 8, 3, 3);
 		buttonnewfolder->registerPushCallback(showTypewriterForNewFolder);
 	}
 
@@ -4104,7 +4104,7 @@ __attribute__((optimize("-Os"))) void setupGUI(bool dldi_enabled)
 		labelptnlen->setCaption("ptn len:");
 		nsptnlen =
 		    new NumberSlider(tabbox_width - 2 - 33, 60, 32, 17, sub_screen,
-		                     DEFAULT_PATTERN_LENGTH, 1, 256, true);
+			                 DEFAULT_PATTERN_LENGTH, 1, 256, true);
 		nsptnlen->registerChangeCallback(handlePtnLengthChange);
 
 		labelchannels = new Label(86, 22, 48, 12, sub_screen, false);
@@ -4205,7 +4205,7 @@ __attribute__((optimize("-Os"))) void setupGUI(bool dldi_enabled)
 
 	sampletabbox =
 	    new TabBox(3, sampletabbox_y, tabbox_width - 6, sampletabbox_height,
-	               sub_screen, TABBOX_ORIENTATION_LEFT, 11);
+		           sub_screen, TABBOX_ORIENTATION_LEFT, 11);
 	sampletabbox->setTheme(settings->getTheme(),
 	                       settings->getTheme()->col_smp_bg);
 	sampletabbox->addTab(sampleedit_wave_icon_raw, 0);
@@ -4264,7 +4264,7 @@ __attribute__((optimize("-Os"))) void setupGUI(bool dldi_enabled)
 
 		buttonsmpnormalize =
 		    new BitButton(114, sampletabbox_y + 16, 17, 17, sub_screen,
-		                  sampleedit_normalize_raw);
+			              sampleedit_normalize_raw);
 		buttonsmpnormalize->registerPushCallback(sample_show_normalize_window);
 
 		sampletabbox->registerWidget(buttonrecord, 0, 0);
@@ -4313,7 +4313,7 @@ __attribute__((optimize("-Os"))) void setupGUI(bool dldi_enabled)
 
 		nssamplevolume =
 		    new NumberSlider(40, sampletabbox_y + 9, 32, 17, sub_screen,
-		                     MAX_VOLUME, 0, MAX_VOLUME);
+			                 MAX_VOLUME, 0, MAX_VOLUME);
 		nssamplevolume->registerChangeCallback(handleSampleVolumeChange);
 
 		nspanning = new NumberSlider(40, sampletabbox_y + 28, 32, 17,
@@ -4504,13 +4504,13 @@ __attribute__((optimize("-Os"))) void setupGUI(bool dldi_enabled)
 		                                rbvibtype_h, sub_screen, rbgvibtype);
 		rbvibtypesquare =
 		    new RadioButton(rbvibtype_x, vibrato_y + 11 + rbvibtype_h, 30,
-		                    rbvibtype_h, sub_screen, rbgvibtype);
+			                rbvibtype_h, sub_screen, rbgvibtype);
 		rbvibtypesaw =
 		    new RadioButton(rbvibtype_x, vibrato_y + 11 + rbvibtype_h * 2, 30,
-		                    rbvibtype_h, sub_screen, rbgvibtype);
+			                rbvibtype_h, sub_screen, rbgvibtype);
 		rbvibtypesaw2 =
 		    new RadioButton(rbvibtype_x, vibrato_y + 11 + rbvibtype_h * 3, 30,
-		                    rbvibtype_h, sub_screen, rbgvibtype);
+			                rbvibtype_h, sub_screen, rbgvibtype);
 
 		rbvibtypesine->setIcon(vibrato_sine_raw, 11);
 		rbvibtypesquare->setIcon(vibrato_square_raw, 11);
@@ -4548,10 +4548,10 @@ __attribute__((optimize("-Os"))) void setupGUI(bool dldi_enabled)
 	{
 		settingsvisual =
 		    new RowBox(tabbox->getX() + 1, 23, tabbox->getWidth() - 2,
-		               tabbox->getHeight() - 40, sub_screen);
+			           tabbox->getHeight() - 40, sub_screen);
 		settingssound =
 		    new RowBox(tabbox->getX() + 1, 23, tabbox->getWidth() - 2,
-		               tabbox->getHeight() - 40, sub_screen);
+			           tabbox->getHeight() - 40, sub_screen);
 
 		{
 			rbghandedness = new RadioButton::RadioButtonGroup();
@@ -4679,7 +4679,7 @@ __attribute__((optimize("-Os"))) void setupGUI(bool dldi_enabled)
 	                           sub_screen, icon_play_raw, 12, 12, 5, 0, true);
 	buttonpause =
 	    new BitButton(midbar_x + 82 + 4 * midbar_gap, 3, 23, 15, sub_screen,
-	                  icon_pause_raw, 12, 12, 5, 0, false);
+		              icon_pause_raw, 12, 12, 5, 0, false);
 	buttonstop = new BitButton(midbar_x + 106 + 4 * midbar_gap, 3, 23, 15,
 	                           sub_screen, icon_stop_raw, 12, 12, 5, 0);
 
@@ -4693,28 +4693,28 @@ __attribute__((optimize("-Os"))) void setupGUI(bool dldi_enabled)
 	    button2_sub_y, 14, 12, sub_screen, icon_redo_raw, 8, 8, 3, 2);
 	buttoninsnote2 =
 	    new Button(RIGHT_SIDE_BUTTON_X(sub_screen), button2_sub_y + 13,
-	               RIGHT_SIDE_BUTTON_WIDTH, 12, sub_screen);
+		           RIGHT_SIDE_BUTTON_WIDTH, 12, sub_screen);
 	buttondelnote2 =
 	    new Button(RIGHT_SIDE_BUTTON_X(sub_screen), button2_sub_y + 26,
-	               RIGHT_SIDE_BUTTON_WIDTH, 12, sub_screen);
+		           RIGHT_SIDE_BUTTON_WIDTH, 12, sub_screen);
 	buttonlerpfx =
 	    new Button(RIGHT_SIDE_BUTTON_X(sub_screen), button2_sub_y + 26,
-	               RIGHT_SIDE_BUTTON_WIDTH, 12, sub_screen, false);
+		           RIGHT_SIDE_BUTTON_WIDTH, 12, sub_screen, false);
 	buttonemptynote =
 	    new Button(RIGHT_SIDE_BUTTON_X(sub_screen), button2_sub_y + 39,
-	               RIGHT_SIDE_BUTTON_WIDTH, 12, sub_screen);
+		           RIGHT_SIDE_BUTTON_WIDTH, 12, sub_screen);
 	buttonemptyfx =
 	    new Button(RIGHT_SIDE_BUTTON_X(sub_screen), button2_sub_y + 39,
-	               RIGHT_SIDE_BUTTON_WIDTH, 12, sub_screen, false);
+		           RIGHT_SIDE_BUTTON_WIDTH, 12, sub_screen, false);
 	buttonstopnote =
 	    new Button(RIGHT_SIDE_BUTTON_X(sub_screen), button2_sub_y + 52,
-	               RIGHT_SIDE_BUTTON_WIDTH, 12, sub_screen);
+		           RIGHT_SIDE_BUTTON_WIDTH, 12, sub_screen);
 	buttoncpprm =
 	    new Button(RIGHT_SIDE_BUTTON_X(sub_screen), button2_sub_y + 52,
-	               RIGHT_SIDE_BUTTON_WIDTH, 12, sub_screen, false);
+		           RIGHT_SIDE_BUTTON_WIDTH, 12, sub_screen, false);
 	buttonrenamesample =
 	    new Button(tabbox_endx + 1, lbsamples_y + lbsamples_height + 1, 23, 12,
-	               sub_screen, lbsamples_visible);
+		           sub_screen, lbsamples_visible);
 	buttonrenameinst = new Button(tabbox_endx + 1, 19, 23, 12, sub_screen);
 
 	tbmultisample = new ToggleButton(tabbox_endx + 25, 20, 10, 10, sub_screen);
@@ -4747,7 +4747,7 @@ __attribute__((optimize("-Os"))) void setupGUI(bool dldi_enabled)
 	labelfxcat->setCaption("cat");
 	labelfxop =
 	    new Label(RIGHT_SIDE_BUTTON_X(sub_screen), sub_screen->getHeight() - 51,
-	              RIGHT_SIDE_BUTTON_WIDTH, 12, sub_screen, false, true, true);
+		          RIGHT_SIDE_BUTTON_WIDTH, 12, sub_screen, false, true, true);
 	labelfxop->setCaption("fx op");
 	numberboxfxcat = new NumberBox(tabbox_endx + 66, add_oct_number_y, 18, 17,
 	                               sub_screen, 0, 0, 3, 1);
@@ -4852,10 +4852,10 @@ __attribute__((optimize("-Os"))) void setupGUI(bool dldi_enabled)
 	                       RIGHT_SIDE_BUTTON_WIDTH, 12, main_screen);
 	buttoncopy =
 	    new Button(RIGHT_SIDE_BUTTON_X(main_screen), button2_main_y + 13,
-	               RIGHT_SIDE_BUTTON_WIDTH, 12, main_screen);
+		           RIGHT_SIDE_BUTTON_WIDTH, 12, main_screen);
 	buttonpaste =
 	    new Button(RIGHT_SIDE_BUTTON_X(main_screen), button2_main_y + 26,
-	               RIGHT_SIDE_BUTTON_WIDTH, 12, main_screen);
+		           RIGHT_SIDE_BUTTON_WIDTH, 12, main_screen);
 
 	buttoncut->setCaption("cut");
 	buttoncopy->setCaption("cp");
@@ -4864,19 +4864,19 @@ __attribute__((optimize("-Os"))) void setupGUI(bool dldi_enabled)
 
 	buttoncolselect =
 	    new Button(RIGHT_SIDE_BUTTON_X(main_screen), button2_main_y + 39,
-	               RIGHT_SIDE_BUTTON_WIDTH, 12, main_screen);
+		           RIGHT_SIDE_BUTTON_WIDTH, 12, main_screen);
 	buttoninsnote =
 	    new Button(RIGHT_SIDE_BUTTON_X(main_screen), button2_main_y + 52,
-	               RIGHT_SIDE_BUTTON_WIDTH, 12, main_screen);
+		           RIGHT_SIDE_BUTTON_WIDTH, 12, main_screen);
 	buttondelnote =
 	    new Button(RIGHT_SIDE_BUTTON_X(main_screen), button2_main_y + 65,
-	               RIGHT_SIDE_BUTTON_WIDTH, 12, main_screen);
+		           RIGHT_SIDE_BUTTON_WIDTH, 12, main_screen);
 	buttonemptynote2 =
 	    new Button(RIGHT_SIDE_BUTTON_X(main_screen), button2_main_y + 78,
-	               RIGHT_SIDE_BUTTON_WIDTH, 12, main_screen);
+		           RIGHT_SIDE_BUTTON_WIDTH, 12, main_screen);
 	buttonstopnote2 =
 	    new Button(RIGHT_SIDE_BUTTON_X(main_screen), button2_main_y + 91,
-	               RIGHT_SIDE_BUTTON_WIDTH, 12, main_screen);
+		           RIGHT_SIDE_BUTTON_WIDTH, 12, main_screen);
 
 	buttonunmuteall->registerPushCallback(handleUnmuteAll);
 	buttoncut->registerPushCallback(handleCut);
@@ -5025,7 +5025,7 @@ void handleButtons(u16 buttons, u16 buttonsheld, u16 buttonsup)
 	} else if (buttonsheld & PlatformKey_A) {
 		a_no_dpad_pressed &=
 		    (buttonsheld & (PlatformKey_UP | PlatformKey_DOWN |
-		                    PlatformKey_LEFT | PlatformKey_RIGHT)) == 0;
+			                PlatformKey_LEFT | PlatformKey_RIGHT)) == 0;
 		if (buttons & PlatformKey_UP)
 			handleInPlaceTranspose(1, true);
 		if (buttons & PlatformKey_DOWN)

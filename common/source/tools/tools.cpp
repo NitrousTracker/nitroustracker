@@ -106,7 +106,8 @@ void printMallInfo(void)
 }
 #endif
 
-char *allocLaunchPath(int argc, char **argv) {
+char *allocLaunchPath(int argc, char **argv)
+{
 	char *launch_path;
 #if defined(NT_PLATFORM_NDS) || defined(NT_PLATFORM_3DS)
 	// parse argv[0], if present

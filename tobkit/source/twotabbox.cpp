@@ -66,8 +66,8 @@ int TwoTabBox::anyTabToGuiIdx(u8 tabidx)
 	u8 count = tabidx & 0x7F;
 	return tabidx >= 0x80
 	           ? (count < subtab_to_gui_idx.size() ? subtab_to_gui_idx[count]
-	                                               : -1)
-	           : (count < tab_to_gui_idx.size() ? tab_to_gui_idx[tabidx] : -1);
+			                                       : -1)
+			   : (count < tab_to_gui_idx.size() ? tab_to_gui_idx[tabidx] : -1);
 }
 
 // Adds a widget and specifies which button it listens to
