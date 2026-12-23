@@ -40,7 +40,7 @@ void ntxmTimerHandler(void)
 
 int main(void)
 {
-#ifdef DEBUG
+#ifdef GURU
     // The ARM9 exception handler can trap data aborts and undefined instruction
     // exceptions. However, the ARM7 handler can only trap undefined
     // instructions. When an exception happens, a message is sent to the ARM9 to
@@ -96,15 +96,7 @@ int main(void)
 	irqEnable(IRQ_TIMER0);
 
     while (!exit_loop)
-    {
-        const uint16_t key_mask = KEY_SELECT | KEY_START | KEY_L | KEY_R;
-        uint16_t keys_pressed = ~REG_KEYINPUT;
-
-        if ((keys_pressed & key_mask) == key_mask)
-            exit_loop = true;
-
         cothread_yield_irq(IRQ_VBLANK);
-    }
 
     return 0;
 }

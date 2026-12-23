@@ -105,3 +105,30 @@ void printMallInfo(void)
 {
 }
 #endif
+
+char *allocLaunchPath(int argc, char **argv) {
+	char *launch_path;
+#if defined(NT_PLATFORM_NDS) || defined(NT_PLATFORM_3DS)
+	// parse argv[0], if present
+	if (argc >= 1 && argv != NULL && argv[0] != NULL) {
+		char *path_split = strrchr(argv[0], '/');
+		if (path_split != NULL && (path_split - argv[0]) >= 1) {
+			int launch_path_len = path_split - argv[0];
+			launch_path = (char *)ntxm_cmalloc(launch_path_len + 1);
+			strncpy(launch_path, argv[0], launch_path_len);
+			launch_path[launch_path_len] = '\0';
+
+			if (!dirExists(launch_path)) {
+				ntxm_free(launch_path);
+				launch_path = NULL;
+			}
+		}
+	}
+#else
+	launch_path = (char *)ntxm_cmalloc(4097);
+	launch_path[0] = 0;
+	getcwd(launch_path, 4096);
+	launch_path[4096] = 0;
+#endif
+	return launch_path;
+}

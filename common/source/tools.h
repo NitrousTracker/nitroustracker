@@ -47,6 +47,8 @@ void dirCreate(const char *dir);
 void PrintFreeMem(void);
 void printMallInfo(void);
 
+char *allocLaunchPath(int argc, char **argv);
+
 #ifdef __cplusplus
 extern "C" {
 #endif

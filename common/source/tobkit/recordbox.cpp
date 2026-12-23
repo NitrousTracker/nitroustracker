@@ -227,6 +227,7 @@ bool RecordBox::startRecording(void)
 
 void RecordBox::stopRecording()
 {
+	debugprintf("START\n");
 	int size = CommandStopRecording();
 #ifdef NT_PLATFORM_3DS
 	size = micGetLastSampleOffset();

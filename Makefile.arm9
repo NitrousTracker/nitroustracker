@@ -23,7 +23,7 @@ TOOLSDIR	:= tools
 # Defines passed to all files
 # ---------------------------
 
-DEFINES		:= -DPICOLIBC_INTEGER_PRINTF_SCANF -DNT_PLATFORM_NDS
+DEFINES		:= -DPICOLIBC_INTEGER_PRINTF_SCANF -DNT_PLATFORM_NDS -DGURU
 
 # Libraries
 # ---------

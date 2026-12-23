@@ -28,7 +28,6 @@
 #if defined(NT_PLATFORM_NDS)
 #include <fat.h>
 #include <nds.h>
-#define GURU // Show guru meditations
 #define ENABLE_PIANO_PAK
 #define SHOW_RAM_USAGE
 #elif defined(NT_PLATFORM_3DS)
@@ -138,8 +137,6 @@ using namespace tobkit;
 #define FILETYPE_SONG 0
 #define FILETYPE_SAMPLE 1
 #define FILETYPE_INST 2
-
-char *launch_path = NULL;
 
 bool typewriter_active = false;
 bool exit_requested = false;
@@ -5245,10 +5242,8 @@ void applySettings(void)
 	fileselector->pleaseDraw();
 }
 
-//---------------------------------------------------------------------------------
 int main(int argc, char *argv[])
 {
-//---------------------------------------------------------------------------------
 #ifdef GURU
 	defaultExceptionHandler();
 #endif
@@ -5257,30 +5252,10 @@ int main(int argc, char *argv[])
 		exit(1);
 	bool fat_success = PlatformInitFilesystem();
 
-#if defined(NT_PLATFORM_NDS) || defined(NT_PLATFORM_3DS)
-	// parse argv[0], if present
-	if (argc >= 1 && argv != NULL && argv[0] != NULL) {
-		char *path_split = strrchr(argv[0], '/');
-		if (path_split != NULL && (path_split - argv[0]) >= 1) {
-			int launch_path_len = path_split - argv[0];
-			launch_path = (char *)ntxm_cmalloc(launch_path_len + 1);
-			strncpy(launch_path, argv[0], launch_path_len);
-			launch_path[launch_path_len] = '\0';
-
-			if (!dirExists(launch_path)) {
-				ntxm_free(launch_path);
-				launch_path = NULL;
-			}
-		}
-	}
-#else
-	launch_path = (char *)ntxm_cmalloc(4097);
-	launch_path[0] = 0;
-	getcwd(launch_path, 4096);
-	launch_path[4096] = 0;
-#endif
-
+	char *launch_path = fat_success ? allocLaunchPath(argc, argv) : nullptr;
 	settings = new Settings(launch_path, fat_success);
+	if (launch_path)
+		ntxm_free(launch_path);
 
 	last_themepath[SETTINGS_FILENAME_LEN] = '\0';
 	state = new State();
@@ -5323,7 +5298,7 @@ int main(int argc, char *argv[])
 
 #ifdef DEBUG
 	debugprintf(
-	    "NitroTracker debug build.\nBuilt %s %s\n<Start> clears messages.\n",
+	    "NitrousTracker debug build.\nBuilt %s %s\n<Start> clears messages.\n",
 	    __DATE__, __TIME__);
 #endif
 
@@ -5341,9 +5316,6 @@ int main(int argc, char *argv[])
 
 		exit_requested |= !PlatformWaitVBlank();
 	}
-
-	if (launch_path)
-		ntxm_free(launch_path);
 
 	CommandExit();
 	PlatformExit();
