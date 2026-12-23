@@ -14,7 +14,6 @@ conf_data = configuration_data()
 conf_data.set_quoted('VERSION', meson.project_version())
 
 libntxm_sources = [
-  'libntxm/libntxm/source/common/demokit.c',
   'libntxm/libntxm/source/common/instrument.cpp',
   'libntxm/libntxm/source/common/ntxmtools.c',
   'libntxm/libntxm/source/common/sample.cpp',
