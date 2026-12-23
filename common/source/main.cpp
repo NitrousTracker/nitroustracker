@@ -319,8 +319,7 @@ void clearSubScreen(void)
 
 void openManualWebsite(void)
 {
-	if (mb != 0)
-		deleteMessageBox();
+	deleteMessageBox();
 #ifdef NT_PLATFORM_3DS
 	char *webBuffer = (char *)ntxm_umalloc(1024);
 	if (webBuffer) {
@@ -356,8 +355,9 @@ void drawSampleNumbers(void)
 void updateKeyLabels(void)
 {
 	if (tbmultisample->getState() || state->map_samples) {
-		if (fxkb->is_visible())
-			tbeffects->setState(false);
+		if (fxkb->is_visible()) {
+			handleToggleEffectsVisibility(false);
+		}
 
 		drawSampleNumbers();
 		kb->showKeyLabels();
@@ -884,17 +884,20 @@ void handlePotLenChange(void)
 	buttondel->set_enabled(song->getPotLength() > 1);
 }
 
-void updateLabelChannels(void)
-{
-	char labelstr[9];
-	snprintf(labelstr, 9, "chn: %2d", song->getChannels());
-	labelchannels->setCaption(labelstr);
-}
-
 void updateTempoAndBpm(void)
 {
 	nsbpm->setValue(song->getBPM());
 	nbtempo->setValue(song->getTempo());
+}
+
+void onChannelCountChanged(void)
+{
+	buttonmorechannels->set_enabled(song->getChannels() < MAX_CHANNELS);
+	buttonlesschannels->set_enabled(song->getChannels() > 1);
+
+	char labelstr[9];
+	snprintf(labelstr, 9, "chn: %2d", song->getChannels());
+	labelchannels->setCaption(labelstr);
 }
 
 void setSong(Song *newsong)
@@ -940,10 +943,8 @@ void setSong(Song *newsong)
 	lbinstruments->select(0);
 	handleInstChange(0);
 
-	updateLabelChannels();
+	onChannelCountChanged();
 	updateTempoAndBpm();
-	buttonmorechannels->set_enabled(song->getChannels() < MAX_CHANNELS);
-	buttonlesschannels->set_enabled(song->getChannels() > 1);
 	handlePotLenChange();
 	updateGuiToCurrentPattern();
 	nsrestartpos->setValue(song->getRestartPosition());
@@ -1258,7 +1259,6 @@ void saveFile(void)
 
 void mbOverwrite(void)
 {
-
 	deleteMessageBox();
 	saveFile();
 }
@@ -1801,11 +1801,9 @@ void handleChannelAdd(void)
 	// TODO: turn into undo operation
 	song->channelAdd();
 
-	buttonlesschannels->enable();
-	buttonmorechannels->set_enabled(song->getChannels() < MAX_CHANNELS);
+	onChannelCountChanged();
 
 	redraw_main_requested = true;
-	updateLabelChannels();
 	setHasUnsavedChanges(true);
 }
 
@@ -1813,9 +1811,6 @@ void handleChannelDel(void)
 {
 	// TODO: turn into undo operation
 	song->channelDel();
-
-	buttonmorechannels->enable();
-	buttonlesschannels->set_enabled(song->getChannels() > 1);
 
 	// Move back cursor if necessary
 	if (state->channel > song->getChannels() - 1) {
@@ -1833,7 +1828,7 @@ void handleChannelDel(void)
 	}
 
 	redraw_main_requested = true;
-	updateLabelChannels();
+	onChannelCountChanged();
 
 	u16 x1, y1, x2, y2;
 	if (pv->getSelection(&x1, &y1, &x2, &y2) == true) {
@@ -1924,7 +1919,7 @@ void zapPatterns(void)
 	lbpot->clear();
 	lbpot->add(" 0");
 
-	updateLabelChannels();
+	onChannelCountChanged();
 	updateGuiToNewPattern(0);
 
 	state->potpos = 0;
@@ -2102,8 +2097,7 @@ static void stopPreviewWav(void)
 
 void previewWav(void)
 {
-	if (mb != NULL)
-		deleteMessageBox();
+	deleteMessageBox();
 
 	debugprintf("previewing\n");
 
@@ -2129,8 +2123,7 @@ void previewWav(void)
 
 void confirmWavPreview(void)
 {
-	if (mb != 0)
-		deleteMessageBox();
+	deleteMessageBox();
 	mb = new MessageBox(sub_screen, "preview large audio file?", 2, "preview",
 	                    previewWav, "cancel", deleteMessageBox);
 	gui->registerOverlayWidget(mb, 0, SUB_SCREEN);
@@ -3063,6 +3056,9 @@ void setupSong(void)
 
 void deleteMessageBox(void)
 {
+	if (!mb)
+		return;
+
 	gui->unregisterOverlayWidget();
 
 	delete mb;
@@ -3078,8 +3074,7 @@ void requestExit(void)
 
 void showExitBox(void)
 {
-	if (mb != 0)
-		deleteMessageBox();
+	deleteMessageBox();
 
 	mb = new MessageBox(sub_screen, "really exit", 2, "yes", requestExit, "no",
 	                    deleteMessageBox);
