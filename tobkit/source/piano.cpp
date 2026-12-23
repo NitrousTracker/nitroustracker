@@ -108,6 +108,15 @@ void Piano::show(void)
 	Widget::show();
 }
 
+void Piano::hide(void)
+{
+#ifndef NT_PLATFORM_NDS
+	drawFullBox(0, 0, width, height, theme->col_bg);
+#endif
+
+	Widget::hide();
+}
+
 // Drawing request
 void Piano::pleaseDraw(void)
 {
@@ -354,6 +363,9 @@ void Piano::drawKey(int key, bool pressed, bool onlyKey)
 
 void Piano::draw(void)
 {
+	if (!isExposed())
+		return;
+
 #ifdef NT_PLATFORM_NDS
 	// Fill screen with empty tiles
 	for (int i = 0; i < 768; i++)
@@ -365,17 +377,13 @@ void Piano::draw(void)
 		       pianoMap + (PIANO_WIDTH_TILES * py), PIANO_WIDTH_TILES * 2);
 	}
 #else
-	if (!isExposed()) {
-		drawFullBox(0, 0, width, height, theme->col_bg);
-	} else {
-		drawFullBox(0, 1, width, height - 1, theme->col_piano_outline);
-		for (int i = 0; i < getKeyCount(); i++)
-			if (fullkeyFlag[i % 12])
-				drawKey(i, curr_note == i, true);
-		for (int i = 0; i < getKeyCount(); i++)
-			if (!fullkeyFlag[i % 12])
-				drawKey(i, curr_note == i, true);
-	}
+	drawFullBox(0, 1, width, height - 1, theme->col_piano_outline);
+	for (int i = 0; i < getKeyCount(); i++)
+		if (fullkeyFlag[i % 12])
+			drawKey(i, curr_note == i, true);
+	for (int i = 0; i < getKeyCount(); i++)
+		if (!fullkeyFlag[i % 12])
+			drawKey(i, curr_note == i, true);
 #endif
 }
 

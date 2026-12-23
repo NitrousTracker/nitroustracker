@@ -51,6 +51,7 @@ public:
 	void setInMappingMode(bool instmap);
 	void setTheme(Theme *theme_, u16 bgcolor_);
 	void show(void);
+	void hide(void);
 	int getKeyCount(void) const;
 
 private:
