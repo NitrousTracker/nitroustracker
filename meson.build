@@ -85,6 +85,7 @@ nitroustracker_sources = [
 
 bin2c_prog = find_program('tools/bin2c.py')
 font_3x5_pack_prog = find_program('tools/font_3x5_pack.py')
+font_4x6_pack_prog = find_program('tools/font_4x6_pack.py')
 font_pack_prog = find_program('tools/font_pack.py')
 icon_pack_prog = find_program('tools/icon_pack.py')
 
@@ -163,15 +164,18 @@ libntxm = static_library('ntxm', libntxm_sources,
   include_directories: include_directories('libntxm/libntxm/include'))
 
 font_3x5_pack = generator(font_3x5_pack_prog, output: '@BASENAME@.raw', arguments: ['@INPUT@', '@OUTPUT@'])
+font_4x6_pack = generator(font_4x6_pack_prog, output: '@BASENAME@.raw', arguments: ['@INPUT@', '@OUTPUT@'])
 font_pack = generator(font_pack_prog, output: '@BASENAME@.raw', arguments: ['@INPUT@', '@OUTPUT@'])
 icon_pack = generator(icon_pack_prog, output: '@BASENAME@.raw', arguments: ['@INPUT@', '@OUTPUT@'])
 bin2c_raw = generator(bin2c_prog, output: '@BASENAME@_raw.c', arguments: ['--field_name', '@BASENAME@_raw', '@OUTPUT@', '@INPUT@'])
 icon_raws = icon_pack.process(icon_pngs)
 font_raws = font_pack.process('tobkit/fonts/font_8x11.png')
-font_3x5_raws = font_3x5_pack.process('tobkit/fonts/font_3x5.png')
+font_3x5_raws = font_4x6_pack.process('tobkit/fonts/font_3x5.png')
+font_4x6_raws = font_4x6_pack.process('tobkit/fonts/font_4x6.png')
 nitroustracker_sources += bin2c_raw.process(icon_raws)
 nitroustracker_sources += bin2c_raw.process(font_raws)
 nitroustracker_sources += bin2c_raw.process(font_3x5_raws)
+nitroustracker_sources += bin2c_raw.process(font_4x6_raws)
 
 nitroustracker_dependencies = [sdl3_dep]
 

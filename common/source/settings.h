@@ -48,6 +48,7 @@
 #endif
 
 enum Handedness { LEFT_HANDED, RIGHT_HANDED };
+enum FontSize { FONTSIZE_5PX, FONTSIZE_6PX };
 
 class Settings
 {
@@ -57,6 +58,9 @@ public:
 
 	Handedness getHandedness(void);
 	void setHandedness(Handedness handedness_);
+
+	FontSize getFontSize(void);
+	void setFontSize(FontSize fontsize_);
 
 	bool getSamplePreview(void);
 	void setSamplePreview(bool sample_preview_);
@@ -95,6 +99,9 @@ private:
 	void handednessToString(char *str);
 	Handedness stringToHandedness(char *str);
 
+	void fontSizeToString(char *str);
+	FontSize stringToFontSize(char*str);
+
 	void boolToString(bool b, char *str);
 	bool stringToBool(char *str);
 
@@ -102,6 +109,7 @@ private:
 	                    size_t maxlen, const char *defvalue);
 
 	Handedness handedness;
+	FontSize fontsize;
 	bool sample_preview;
 	bool stereo_output;
 	bool freq_47khz;

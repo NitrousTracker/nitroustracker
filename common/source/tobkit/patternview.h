@@ -184,8 +184,8 @@ private:
 
 	inline void drawHexByte(u8 byte, u16 cx, u16 cy, u16 col)
 	{
-		drawSmallChar(hex_chars[byte >> 4], cx, cy, col);
-		drawSmallChar(hex_chars[byte & 0xF], cx + PV_CHAR_WIDTH, cy, col);
+		drawMediumChar(hex_chars[byte >> 4], cx, cy, col);
+		drawMediumChar(hex_chars[byte & 0xF], cx + PV_CHAR_WIDTH, cy, col);
 	}
 
 	inline void drawCell(u16 cellx, u16 celly, u16 px, u16 py, u8 dark)
@@ -213,23 +213,23 @@ private:
 
 		// Check for empty note or stop-note
 		if (cell->note == STOP_NOTE) {
-			drawSmallChar(DOT, realx + PV_CELL_NOTE_X, realy, notecol);
-			drawSmallChar(MINUS, realx + PV_CELL_NOTE_X + PV_CHAR_WIDTH, realy,
+			drawMediumChar(DOT, realx + PV_CELL_NOTE_X, realy, notecol);
+			drawMediumChar(MINUS, realx + PV_CELL_NOTE_X + PV_CHAR_WIDTH, realy,
 			              notecol);
-			drawSmallChar(DOT, realx + PV_CELL_NOTE_X + 2 * PV_CHAR_WIDTH,
+			drawMediumChar(DOT, realx + PV_CELL_NOTE_X + 2 * PV_CHAR_WIDTH,
 			              realy, notecol);
 		} else if (cell->note != EMPTY_NOTE) {
 			// Note
-			drawSmallChar(notes_chars[cell->note % 12], realx + PV_CELL_NOTE_X,
+			drawMediumChar(notes_chars[cell->note % 12], realx + PV_CELL_NOTE_X,
 			              realy, notecol);
 			if (notes_signs[cell->note % 12]) {
-				drawSmallChar(SHARP, realx + PV_CELL_NOTE_X + PV_CHAR_WIDTH,
+				drawMediumChar(SHARP, realx + PV_CELL_NOTE_X + PV_CHAR_WIDTH,
 				              realy, notecol);
 			} else {
-				drawSmallChar(MINUS, realx + PV_CELL_NOTE_X + PV_CHAR_WIDTH,
+				drawMediumChar(MINUS, realx + PV_CELL_NOTE_X + PV_CHAR_WIDTH,
 				              realy, notecol);
 			}
-			drawSmallChar(GLYPH_3X5('0' + (cell->note / 12)),
+			drawMediumChar(GLYPH_3X5('0' + (cell->note / 12)),
 			              realx + PV_CELL_NOTE_X + 2 * PV_CHAR_WIDTH, realy,
 			              notecol);
 		}
@@ -268,8 +268,9 @@ private:
 				eff = NOTEPORTA;
 
 			if (eff != 0) {
-				drawSmallChar(eff, realx + PV_CELL_VOL_X, realy, effectcol);
-				drawSmallChar(hex_chars[vol & 0x0F],
+				drawMediumChar(eff, realx + PV_CELL_VOL_X, realy,
+				              effectcol);
+				drawMediumChar(hex_chars[vol & 0x0F],
 				              realx + PV_CELL_VOL_X + PV_CHAR_WIDTH, realy,
 				              volumecol);
 			}
@@ -278,7 +279,7 @@ private:
 		if (effects_visible) {
 			// Effect and effect parameter
 			if (cell->effect != NO_EFFECT)
-				drawSmallChar(hex_chars[cell->effect], realx + PV_CELL_FX_X,
+				drawMediumChar(hex_chars[cell->effect], realx + PV_CELL_FX_X,
 				              realy, effectcol);
 
 			if (cell->effect_param != 0x00 || cell->effect != NO_EFFECT)

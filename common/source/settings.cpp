@@ -113,6 +113,8 @@ Settings::Settings(char *launch_path, bool use_fat)
 			               SETTINGS_FILENAME_LEN, NULL);
 			getConfigValue(confstr, "Handedness", hstring, 20, "Right");
 			handedness = stringToHandedness(hstring);
+			getConfigValue(confstr, "Pattern Font", hstring, 20, "Small");
+			fontsize = stringToFontSize(hstring);
 
 			getConfigValue(confstr, "Sample Preview", prevstring, 20, "True");
 			sample_preview = stringToBool(prevstring);
@@ -143,6 +145,17 @@ Handedness Settings::getHandedness(void)
 void Settings::setHandedness(Handedness handedness_)
 {
 	handedness = handedness_;
+	changed = true;
+}
+
+FontSize Settings::getFontSize(void)
+{
+	return fontsize;
+}
+
+void Settings::setFontSize(FontSize fontsize_)
+{
+	fontsize = fontsize_;
 	changed = true;
 }
 
@@ -280,19 +293,18 @@ bool Settings::write(void)
 		return false;
 	}
 
-	char hstring[20], prevstring[20], stereostring[20], freqstring[20];
+	char hstring[20], fstring[20], prevstring[20], stereostring[20], freqstring[20];
 	handednessToString(hstring);
+	fontSizeToString(fstring);
 	boolToString(sample_preview, prevstring);
 	boolToString(stereo_output, stereostring);
 	boolToString(freq_47khz, freqstring);
-	fprintf(
-	    conf,
-	    "Samplepath = %s\nSongpath = %s\nInstrumentpath = %s\nThemepath = %s\n"
-	    "Handedness = %s\nSample Preview = %s\nStereo Output = %s\n47kHz "
-		"Output = "
-	    "%s\nLines Per Beat = %d\n",
-	    samplepath, songpath, instpath, themepath, hstring, prevstring,
-	    stereostring, freqstring, lines_per_beat);
+	fprintf(conf,
+	        "Samplepath = %s\nSongpath = %s\nInstrumentpath = %s\nThemepath = %s\n"
+	        "Handedness = %s\nPattern Font = %s\nSample Preview = %s\nStereo Output = %s\n"
+	        "47kHz Output = %s\nLines Per Beat = %d\n",
+	        samplepath, songpath, instpath, themepath, hstring, fstring, prevstring, stereostring,
+	        freqstring, lines_per_beat);
 	fclose(conf);
 	return true;
 }
@@ -311,6 +323,22 @@ Handedness Settings::stringToHandedness(char *str)
 		return LEFT_HANDED;
 	else
 		return RIGHT_HANDED;
+}
+
+void Settings::fontSizeToString(char *str)
+{
+	if (fontsize == FONTSIZE_5PX)
+		strcpy(str, "Small");
+	else if (fontsize == FONTSIZE_6PX)
+		strcpy(str, "Medium");
+}
+
+FontSize Settings::stringToFontSize(char *str)
+{
+	if (strcasecmp(str, "Small") == 0)
+		return FONTSIZE_5PX;
+	else
+		return FONTSIZE_6PX;
 }
 
 void Settings::boolToString(bool b, char *str)

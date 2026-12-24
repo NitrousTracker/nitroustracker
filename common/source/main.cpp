@@ -231,6 +231,8 @@ RadioButton::RadioButtonGroup *rbgvibtype;
 // <Settings Gui>
 RadioButton::RadioButtonGroup *rbghandedness;
 RadioButton *rblefthanded, *rbrighthanded;
+RadioButton::RadioButtonGroup *rbgfont;
+RadioButton *rbsmallfont, *rbmediumfont;
 Button *bttheme;
 ThemeSelectorBox *fbtheme;
 CheckBox *cbdsmwsend, *cbdsmwrecv;
@@ -2984,6 +2986,14 @@ void handleHandednessChange(int handedness)
 	swapPatternButtons(h);
 }
 
+void handlePatternFontChange(int patternfont)
+{
+	clearMainScreen();
+
+	FontSize f = (patternfont == 0) ? FONTSIZE_5PX : FONTSIZE_6PX;
+	settings->setFontSize(f);
+}
+
 void handleOutputModeChange(int outputMode)
 {
 	settings->setStereoOutput(outputMode != 0);
@@ -4565,6 +4575,18 @@ __attribute__((optimize("-Os"))) void setupGUI(bool dldi_enabled)
 			rbghandedness->registerChangeCallback(handleHandednessChange);
 
 			settingsvisual->addRow("handedness", {rblefthanded, rbrighthanded});
+
+			rbgfont = new RadioButton::RadioButtonGroup();
+			rbsmallfont =
+				new RadioButton(0, 0, 40, 12, sub_screen, rbgfont);
+			rbsmallfont->setCaption("5px");
+			rbmediumfont =
+				new RadioButton(0, 0, 40, 12, sub_screen, rbgfont);
+			rbmediumfont->setCaption("6px");
+			rbgfont->setActive(1);
+			rbgfont->registerChangeCallback(handlePatternFontChange);
+
+			settingsvisual->addRow("pattern font size", {rbsmallfont, rbmediumfont});
 		}
 
 		if (dldi_enabled) {

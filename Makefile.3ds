@@ -49,7 +49,7 @@ ROMFS		:=	romfs
 #GFXBUILD	:=	$(ROMFS)/gfx
 
 TOBKIT_BITMAPS := tobkit/bitmaps common/bitmaps
-TOBKIT_FONTS_OBJECTS := font_8x11.raw.o font_3x5.raw.o
+TOBKIT_FONTS_OBJECTS := font_8x11.raw.o font_3x5.raw.o font_4x6.raw.o
 TOOLSDIR := $(TOPDIR)/tools
 
 #---------------------------------------------------------------------------------
@@ -266,6 +266,13 @@ font_8x11.raw.o font_8x11_raw.h : $(TOPDIR)/tobkit/fonts/font_8x11.png $(TOPDIR)
 font_3x5.raw.o font_3x5_raw.h : $(TOPDIR)/tobkit/fonts/font_3x5.png
 	$(SILENTMSG) $(notdir $<)
 	$(SILENTCMD)python3 $(TOOLSDIR)/font_3x5_pack.py $< $(basename $(basename $@)).raw
+	$(SILENTCMD)bin2s -a 4 -H $(basename $(basename $@))_raw.h $(basename $(basename $@)).raw > $(basename $(basename $@))_raw.s
+	$(SILENTCMD)sed -i -e 's/_png/_raw/g' $(basename $(basename $@))_raw.h $(basename $(basename $@))_raw.s
+	$(SILENTCMD)$(CC) -x assembler-with-cpp $(CPPFLAGS) $(ASFLAGS) -c -o $(basename $(basename $@)).raw.o $(basename $(basename $@))_raw.s
+
+font_4x6.raw.o font_4x6_raw.h : $(TOPDIR)/tobkit/fonts/font_4x6.png
+	$(SILENTMSG) $(notdir $<)
+	$(SILENTCMD)python3 $(TOOLSDIR)/font_4x6_pack.py $< $(basename $(basename $@)).raw
 	$(SILENTCMD)bin2s -a 4 -H $(basename $(basename $@))_raw.h $(basename $(basename $@)).raw > $(basename $(basename $@))_raw.s
 	$(SILENTCMD)sed -i -e 's/_png/_raw/g' $(basename $(basename $@))_raw.h $(basename $(basename $@))_raw.s
 	$(SILENTCMD)$(CC) -x assembler-with-cpp $(CPPFLAGS) $(ASFLAGS) -c -o $(basename $(basename $@)).raw.o $(basename $(basename $@))_raw.s

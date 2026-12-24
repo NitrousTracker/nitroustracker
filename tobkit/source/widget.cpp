@@ -22,6 +22,7 @@ limitations under the License.
 using namespace tobkit;
 
 #include "font_3x5_raw.h"
+#include "font_4x6_raw.h"
 #include "font_8x11.inc"
 #include "font_8x11_raw.h"
 
@@ -192,6 +193,35 @@ void Widget::drawString(const char *str, u16 tx, u16 ty, u16 color,
 	}
 }
 
+// ITCM_CODE
+// void Widget::drawBigChar(u8 c, u16 cx, u16 cy, u16 color)
+// {
+// 	// Draw text
+// 	u8 charidx;
+// 	u16 i, j;
+// 	u16 drawpos = 0;
+// 	u8 col;
+//
+// 	u8 fontheight = font_8x11.height;
+// 	u8 height = fontheight;
+//
+// 	charidx = font_8x11.char_index[(u8)c + 33];
+// 	u8 width = font_8x11.char_widths[charidx];
+//
+//
+// 	for (j = 0; j < height; ++j) {
+// 		col = font_8x11.data[fontheight * charidx + j];
+// 		for (i = 0; i < 8; ++i, col >>= 1) {
+// 			// Print a character from the bitmap font
+// 			// each char is 8 pixels wide, and 8 pixels
+// 			// are in a byte.
+// 			if (col & 1) {
+// 				drawPixel(i + cx + drawpos, j + cy, color);
+// 			}
+// 		}
+// 	}
+// }
+
 ITCM_CODE
 void Widget::drawSmallChar(u8 c, u16 cx, u16 cy, u16 col)
 {
@@ -206,6 +236,23 @@ void Widget::drawSmallChar(u8 c, u16 cx, u16 cy, u16 col)
 		}
 	}
 }
+
+ITCM_CODE
+void Widget::drawMediumChar(u8 c, u16 cx, u16 cy, u16 col)
+{
+	u16 i, j;
+	for (j = 0; j < 6; ++j) {
+		for (i = 0; i < 4; ++i) {
+			u16 pixelidx = 4 * GLYPH_3X5_COUNT * j + 4 * c + i;
+			if (font_4x6_raw[pixelidx / 8] & BIT(pixelidx % 8)) {
+				//*(*vram+SCREEN_WIDTH*(2+cy*8+j)+1+cx*4+i) = col;
+				drawPixel(cx + i, cy + j, col);
+			}
+		}
+	}
+}
+
+// maybe just a generic drawChar function here, or something...
 
 ITCM_CODE
 void Widget::drawBox(u16 tx, u16 ty, u16 tw, u16 th, u16 col)

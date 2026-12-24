@@ -33,7 +33,8 @@ using namespace tobkit;
 
 /* ===================== PUBLIC ===================== */
 
-#define PV_CURSORBAR_Y ((screen->getHeight() - 16) >> 1)
+// i forgot why this change was necessary; maybe it isnt
+#define PV_CURSORBAR_Y ((screen->getHeight() - 24) >> 1)
 
 // Constructor sets base variables
 PatternView::PatternView(u16 _x, u16 _y, u16 _width, u16 _height,
