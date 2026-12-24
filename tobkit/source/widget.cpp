@@ -193,34 +193,33 @@ void Widget::drawString(const char *str, u16 tx, u16 ty, u16 color,
 	}
 }
 
-// ITCM_CODE
-// void Widget::drawBigChar(u8 c, u16 cx, u16 cy, u16 color)
-// {
-// 	// Draw text
-// 	u8 charidx;
-// 	u16 i, j;
-// 	u16 drawpos = 0;
-// 	u8 col;
-//
-// 	u8 fontheight = font_8x11.height;
-// 	u8 height = fontheight;
-//
-// 	charidx = font_8x11.char_index[(u8)c + 33];
-// 	u8 width = font_8x11.char_widths[charidx];
-//
-//
-// 	for (j = 0; j < height; ++j) {
-// 		col = font_8x11.data[fontheight * charidx + j];
-// 		for (i = 0; i < 8; ++i, col >>= 1) {
-// 			// Print a character from the bitmap font
-// 			// each char is 8 pixels wide, and 8 pixels
-// 			// are in a byte.
-// 			if (col & 1) {
-// 				drawPixel(i + cx + drawpos, j + cy, color);
-// 			}
-// 		}
-// 	}
-// }
+ITCM_CODE
+void Widget::drawBigChar(u8 c, u16 cx, u16 cy, u16 color)
+{
+	// Draw text
+	u8 charidx;
+	u16 i, j;
+	u16 drawpos = 0;
+	u8 col;
+
+ 	u8 fontheight = font_8x11.height;
+ 	u8 height = fontheight;
+
+	charidx = font_8x11.char_index[(u8)c + 33];
+	u8 width = font_8x11.char_widths[charidx];
+
+	for (j = 0; j < height; ++j) {
+		col = font_8x11.data[fontheight * charidx + j];
+		for (i = 0; i < 8; ++i, col >>= 1) {
+			// Print a character from the bitmap font
+			// each char is 8 pixels wide, and 8 pixels
+			// are in a byte.
+			if (col & 1) {
+				drawPixel(i + cx + drawpos, j + cy, color);
+			}
+		}
+	}
+}
 
 ITCM_CODE
 void Widget::drawSmallChar(u8 c, u16 cx, u16 cy, u16 col)

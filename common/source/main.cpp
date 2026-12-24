@@ -2992,6 +2992,7 @@ void handlePatternFontChange(int patternfont)
 
 	FontSize f = (patternfont == 0) ? FONTSIZE_5PX : FONTSIZE_6PX;
 	settings->setFontSize(f);
+	pv->setFontSize(f);
 }
 
 void handleOutputModeChange(int outputMode)
@@ -4579,14 +4580,14 @@ __attribute__((optimize("-Os"))) void setupGUI(bool dldi_enabled)
 			rbgfont = new RadioButton::RadioButtonGroup();
 			rbsmallfont =
 				new RadioButton(0, 0, 40, 12, sub_screen, rbgfont);
-			rbsmallfont->setCaption("5px");
+			rbsmallfont->setCaption("3x5");
 			rbmediumfont =
 				new RadioButton(0, 0, 40, 12, sub_screen, rbgfont);
-			rbmediumfont->setCaption("6px");
-			rbgfont->setActive(1);
+			rbmediumfont->setCaption("4x6");
+			rbgfont->setActive((int) settings->getFontSize());
 			rbgfont->registerChangeCallback(handlePatternFontChange);
 
-			settingsvisual->addRow("pattern font size", {rbsmallfont, rbmediumfont});
+			settingsvisual->addRow("pattern font", {rbsmallfont, rbmediumfont});
 		}
 
 		if (dldi_enabled) {
@@ -4917,7 +4918,8 @@ __attribute__((optimize("-Os"))) void setupGUI(bool dldi_enabled)
 	buttonemptynote2->setCaption("clr");
 
 	pv = new PatternView(0, 0, RIGHT_SIDE_BUTTON_X(main_screen),
-	                     main_screen->getHeight(), main_screen, state);
+	                     main_screen->getHeight(), main_screen, state,
+						settings->getFontSize());
 	pv->setSong(song);
 	pv->registerMuteCallback(handleMuteChannelsChanged);
 

@@ -27,6 +27,7 @@
 
 #include "fxkeyboard.h"
 #include "ntxm/song.h"
+#include "settings.h"
 #include "tobkit/widget.h"
 
 #include "state.h"
@@ -34,10 +35,11 @@
 namespace tobkit
 {
 
-#define PV_BORDER_WIDTH 10
-#define PV_CELL_HEIGHT 8
-#define PV_CHAR_WIDTH 4
-#define PV_CHAR_HEIGHT 8
+// This is a hack. Will need fixing if we add more font sizes.
+#define PV_CHAR_WIDTH (4+font_size)
+#define PV_CHAR_HEIGHT (8)
+#define PV_BORDER_WIDTH (10+(2*font_size))
+#define PV_CELL_HEIGHT (PV_CHAR_HEIGHT)
 #define PV_CELL_NOTE_X (1)
 #define PV_CELL_NOTE_WIDTH (PV_CHAR_WIDTH * 3)
 #define PV_CELL_INST_X (PV_CELL_NOTE_X + PV_CELL_NOTE_WIDTH + 1)
@@ -112,12 +114,13 @@ class PatternView : public Widget
 public:
 	// Constructor sets base variables
 	PatternView(u16 _x, u16 _y, u16 _width, u16 _height, Screen *_screen,
-	            State *_state);
+	            State *_state, FontSize fontsize);
 
 	// Drawing request
 	void pleaseDraw(void);
 
 	void setSize(u16 _width, u16 _height);
+	void setFontSize(FontSize fontsize);
 
 	// Event calls
 	void penDown(u16 px, u16 py);
@@ -182,10 +185,18 @@ public:
 private:
 	void draw(void);
 
+	void drawChar(u8 c, u16 cx, u16 cy, u16 col)
+	{
+		if (font_size == FONTSIZE_6PX)
+			drawMediumChar(c, cx, cy, col);
+		else
+			drawSmallChar(c, cx, cy, col);
+	}
+
 	inline void drawHexByte(u8 byte, u16 cx, u16 cy, u16 col)
 	{
-		drawMediumChar(hex_chars[byte >> 4], cx, cy, col);
-		drawMediumChar(hex_chars[byte & 0xF], cx + PV_CHAR_WIDTH, cy, col);
+		drawChar(hex_chars[byte >> 4], cx, cy, col);
+		drawChar(hex_chars[byte & 0xF], cx + PV_CHAR_WIDTH, cy, col);
 	}
 
 	inline void drawCell(u16 cellx, u16 celly, u16 px, u16 py, u8 dark)
@@ -213,23 +224,23 @@ private:
 
 		// Check for empty note or stop-note
 		if (cell->note == STOP_NOTE) {
-			drawMediumChar(DOT, realx + PV_CELL_NOTE_X, realy, notecol);
-			drawMediumChar(MINUS, realx + PV_CELL_NOTE_X + PV_CHAR_WIDTH, realy,
+			drawChar(DOT, realx + PV_CELL_NOTE_X, realy, notecol);
+			drawChar(MINUS, realx + PV_CELL_NOTE_X + PV_CHAR_WIDTH, realy,
 			              notecol);
-			drawMediumChar(DOT, realx + PV_CELL_NOTE_X + 2 * PV_CHAR_WIDTH,
+			drawChar(DOT, realx + PV_CELL_NOTE_X + 2 * PV_CHAR_WIDTH,
 			              realy, notecol);
 		} else if (cell->note != EMPTY_NOTE) {
 			// Note
-			drawMediumChar(notes_chars[cell->note % 12], realx + PV_CELL_NOTE_X,
+			drawChar(notes_chars[cell->note % 12], realx + PV_CELL_NOTE_X,
 			              realy, notecol);
 			if (notes_signs[cell->note % 12]) {
-				drawMediumChar(SHARP, realx + PV_CELL_NOTE_X + PV_CHAR_WIDTH,
+				drawChar(SHARP, realx + PV_CELL_NOTE_X + PV_CHAR_WIDTH,
 				              realy, notecol);
 			} else {
-				drawMediumChar(MINUS, realx + PV_CELL_NOTE_X + PV_CHAR_WIDTH,
+				drawChar(MINUS, realx + PV_CELL_NOTE_X + PV_CHAR_WIDTH,
 				              realy, notecol);
 			}
-			drawMediumChar(GLYPH_3X5('0' + (cell->note / 12)),
+			drawChar(GLYPH_3X5('0' + (cell->note / 12)),
 			              realx + PV_CELL_NOTE_X + 2 * PV_CHAR_WIDTH, realy,
 			              notecol);
 		}
@@ -268,9 +279,9 @@ private:
 				eff = NOTEPORTA;
 
 			if (eff != 0) {
-				drawMediumChar(eff, realx + PV_CELL_VOL_X, realy,
+				drawChar(eff, realx + PV_CELL_VOL_X, realy,
 				              effectcol);
-				drawMediumChar(hex_chars[vol & 0x0F],
+				drawChar(hex_chars[vol & 0x0F],
 				              realx + PV_CELL_VOL_X + PV_CHAR_WIDTH, realy,
 				              volumecol);
 			}
@@ -279,7 +290,7 @@ private:
 		if (effects_visible) {
 			// Effect and effect parameter
 			if (cell->effect != NO_EFFECT)
-				drawMediumChar(hex_chars[cell->effect], realx + PV_CELL_FX_X,
+				drawChar(hex_chars[cell->effect], realx + PV_CELL_FX_X,
 				              realy, effectcol);
 
 			if (cell->effect_param != 0x00 || cell->effect != NO_EFFECT)
@@ -334,6 +345,7 @@ private:
 
 	u8 hscrollpos;
 	u16 lines_per_beat;
+	FontSize font_size;
 
 	bool selection_exists, pen_down;
 	bool effects_visible;

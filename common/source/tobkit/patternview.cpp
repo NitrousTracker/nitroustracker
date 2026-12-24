@@ -33,14 +33,13 @@ using namespace tobkit;
 
 /* ===================== PUBLIC ===================== */
 
-// i forgot why this change was necessary; maybe it isnt
-#define PV_CURSORBAR_Y ((screen->getHeight() - 24) >> 1)
+#define PV_CURSORBAR_Y ((screen->getHeight() - 16) >> 1)
 
 // Constructor sets base variables
 PatternView::PatternView(u16 _x, u16 _y, u16 _width, u16 _height,
-                         Screen *_screen, State *_state)
+                         Screen *_screen, State *_state, FontSize fontsize)
     : Widget(_x, _y, _width, _height, _screen), onMute(0), pattern(0), song(0),
-      state(_state), hscrollpos(0), lines_per_beat(8), selection_exists(false),
+      state(_state), hscrollpos(0), lines_per_beat(8), font_size(fontsize), selection_exists(false),
       pen_down(false), effects_visible(true), componentpos(0),
       componentnav(false)
 {
@@ -68,6 +67,11 @@ void PatternView::setSize(u16 _width, u16 _height)
 	       getEffectiveWidth()) {
 		hscrollpos++;
 	}
+}
+
+void PatternView::setFontSize(FontSize fontsize)
+{
+	font_size = fontsize;
 }
 
 // Event calls

@@ -26,6 +26,8 @@ limitations under the License.
 namespace tobkit
 {
 
+enum FontSize { FONTSIZE_5PX, FONTSIZE_6PX };
+
 struct ColorScheme {
 	union {
 		u16 data[NUM_COLORS];

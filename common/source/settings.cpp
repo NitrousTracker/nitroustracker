@@ -42,9 +42,10 @@
 
 /* ===================== PUBLIC ===================== */
 
-Settings::Settings(char *launch_path, bool use_fat)
-    : handedness(RIGHT_HANDED), sample_preview(true), stereo_output(true),
-      freq_47khz(false), lines_per_beat(8), fat(use_fat), changed(false)
+Settings::Settings(char *launch_path, bool use_fat, tobkit::FontSize font_size)
+    : handedness(RIGHT_HANDED), fontsize(font_size), sample_preview(true),
+      stereo_output(true), freq_47khz(false), lines_per_beat(8), fat(use_fat),
+      changed(false)
 {
 	if (launch_path != NULL) {
 #if defined(NT_PLATFORM_NDS)
@@ -148,12 +149,12 @@ void Settings::setHandedness(Handedness handedness_)
 	changed = true;
 }
 
-FontSize Settings::getFontSize(void)
+tobkit::FontSize Settings::getFontSize(void)
 {
 	return fontsize;
 }
 
-void Settings::setFontSize(FontSize fontsize_)
+void Settings::setFontSize(tobkit::FontSize fontsize_)
 {
 	fontsize = fontsize_;
 	changed = true;
@@ -327,18 +328,18 @@ Handedness Settings::stringToHandedness(char *str)
 
 void Settings::fontSizeToString(char *str)
 {
-	if (fontsize == FONTSIZE_5PX)
-		strcpy(str, "Small");
-	else if (fontsize == FONTSIZE_6PX)
-		strcpy(str, "Medium");
+	if (fontsize == tobkit::FONTSIZE_5PX)
+		strcpy(str, "3x5");
+	else
+		strcpy(str, "4x6");
 }
 
-FontSize Settings::stringToFontSize(char *str)
+tobkit::FontSize Settings::stringToFontSize(char *str)
 {
-	if (strcasecmp(str, "Small") == 0)
-		return FONTSIZE_5PX;
+	if (strcasecmp(str, "3x5") == 0)
+		return tobkit::FONTSIZE_5PX;
 	else
-		return FONTSIZE_6PX;
+		return tobkit::FONTSIZE_6PX;
 }
 
 void Settings::boolToString(bool b, char *str)

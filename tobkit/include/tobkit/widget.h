@@ -131,7 +131,7 @@ protected:
 
 	void drawSmallChar(u8 c, u16 cx, u16 cy, u16 col);
 	void drawMediumChar(u8 c, u16 cx, u16 cy, u16 col);
-	// void drawBigChar(u8 c, u16 cx, u16 cy, u16 col);
+	void drawBigChar(u8 c, u16 cx, u16 cy, u16 col);
 
 	void drawBox(u16 tx, u16 ty, u16 tw, u16 th, u16 col);
 	void drawFullBox(u16 tx, u16 ty, u16 tw, u16 th, u16 col);
