@@ -406,7 +406,7 @@ bool Settings::getConfigValue(char *config, const char *attribute, char *value,
 	memcpy(value, valstart, len);
 	value[len] = 0;
 
-	debugprintf("'%s' : '%s'\n", attribute, value);
+	// debugprintf("'%s' : '%s'\n", attribute, value);
 
 	return true;
 }

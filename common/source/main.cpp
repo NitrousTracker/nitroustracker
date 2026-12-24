@@ -5277,7 +5277,7 @@ int main(int argc, char *argv[])
 	bool fat_success = PlatformInitFilesystem();
 
 	char *launch_path = fat_success ? allocLaunchPath(argc, argv) : nullptr;
-	settings = new Settings(launch_path, fat_success);
+	settings = new Settings(launch_path, fat_success, main_screen->getWidth() >= 288 ? FONTSIZE_6PX : FONTSIZE_5PX);
 	if (launch_path)
 		ntxm_free(launch_path);
 
