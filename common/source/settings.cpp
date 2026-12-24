@@ -114,8 +114,9 @@ Settings::Settings(char *launch_path, bool use_fat, tobkit::FontSize font_size)
 			               SETTINGS_FILENAME_LEN, NULL);
 			getConfigValue(confstr, "Handedness", hstring, 20, "Right");
 			handedness = stringToHandedness(hstring);
-			getConfigValue(confstr, "Pattern Font", hstring, 20, "Small");
-			fontsize = stringToFontSize(hstring);
+			if (getConfigValue(confstr, "Pattern Font", hstring, 20, nullptr)) {
+				fontsize = stringToFontSize(hstring);
+			}
 
 			getConfigValue(confstr, "Sample Preview", prevstring, 20, "True");
 			sample_preview = stringToBool(prevstring);
@@ -336,7 +337,7 @@ void Settings::fontSizeToString(char *str)
 
 tobkit::FontSize Settings::stringToFontSize(char *str)
 {
-	if (strcasecmp(str, "3x5") == 0)
+	if (!strcasecmp(str, "3x5"))
 		return tobkit::FONTSIZE_5PX;
 	else
 		return tobkit::FONTSIZE_6PX;
@@ -403,8 +404,9 @@ bool Settings::getConfigValue(char *config, const char *attribute, char *value,
 	size_t vallen = valend - valstart + 1;
 	size_t len = std::min(maxlen - 1, vallen);
 	memcpy(value, valstart, len);
+	value[len] = 0;
 
-	//debugprintf("'%s' : '%s'\n", attribute, value);
+	debugprintf("'%s' : '%s'\n", attribute, value);
 
 	return true;
 }
