@@ -31,6 +31,7 @@ Improvements:
 - [#230] loop points are now retained when disabling and re-enabling sample loop
 - NDS: debug build now shows wifi debug messages
 - numerous minor ui/ux tweaks (prayerie)
+- [#289] preserve effect type for interpolated parameter values (glyphicCanyon)
 - sample snapping to zero crossing now respects zoom level
 - themes are now bundled within the .nds/.3dsx file
 
