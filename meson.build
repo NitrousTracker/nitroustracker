@@ -84,8 +84,7 @@ nitroustracker_sources = [
 ]
 
 bin2c_prog = find_program('tools/bin2c.py')
-font_3x5_pack_prog = find_program('tools/font_3x5_pack.py')
-font_4x6_pack_prog = find_program('tools/font_4x6_pack.py')
+font_small_pack_prog = find_program('tools/font_small_pack.py')
 font_pack_prog = find_program('tools/font_pack.py')
 icon_pack_prog = find_program('tools/icon_pack.py')
 
@@ -163,8 +162,8 @@ libntxm = static_library('ntxm', libntxm_sources,
   dependencies: [sdl3_dep],
   include_directories: include_directories('libntxm/libntxm/include'))
 
-font_3x5_pack = generator(font_3x5_pack_prog, output: '@BASENAME@.raw', arguments: ['@INPUT@', '@OUTPUT@'])
-font_4x6_pack = generator(font_4x6_pack_prog, output: '@BASENAME@.raw', arguments: ['@INPUT@', '@OUTPUT@'])
+font_3x5_pack = generator(font_small_pack_prog, output: '@BASENAME@.raw', arguments: ['@INPUT@', '@OUTPUT@', '3', '5'])
+font_4x6_pack = generator(font_small_pack_prog, output: '@BASENAME@.raw', arguments: ['@INPUT@', '@OUTPUT@', '4', '6'])
 font_pack = generator(font_pack_prog, output: '@BASENAME@.raw', arguments: ['@INPUT@', '@OUTPUT@'])
 icon_pack = generator(icon_pack_prog, output: '@BASENAME@.raw', arguments: ['@INPUT@', '@OUTPUT@'])
 bin2c_raw = generator(bin2c_prog, output: '@BASENAME@_raw.c', arguments: ['--field_name', '@BASENAME@_raw', '@OUTPUT@', '@INPUT@'])

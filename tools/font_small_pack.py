@@ -23,8 +23,10 @@
 from PIL import Image
 import struct, sys
 
-font_width = 4
-font_height = 6
+# Arguments: <input> <output> <width> <height>
+
+font_width = int(sys.argv[3])
+font_height = int(sys.argv[4])
 
 bits = {}
 
@@ -37,16 +39,16 @@ print("Building %dx%d font of %d characters" % (font_width, font_height, char_co
 print("-> %d bits (%d bytes)" % (bit_count, byte_count))
 
 for char_id in range(0, char_count):
-    for iy in range(0, font_height):
-        for ix in range(0, font_width):
-            pxl = im.getpixel((ix + (char_id * (font_width + 1)), iy))
-            bits[font_width*char_count*iy + font_width*char_id + ix] = (pxl[0] < 128)
+	for iy in range(0, font_height):
+		for ix in range(0, font_width):
+			pxl = im.getpixel((ix + (char_id * (font_width + 1)), iy))
+			bits[font_width*char_count*iy + font_width*char_id + ix] = (pxl[0] < 128)
 
 with open(sys.argv[2], "wb") as fp:
-    for i in range(0, byte_count):
-        v = 0
-        for ib in range(0, 8):
-            idx = i * 8 + ib
-            if idx in bits and bits[idx] == True:
-                v = v | (1 << ib)
-        fp.write(struct.pack("<B", v))
+	for i in range(0, byte_count):
+		v = 0
+		for ib in range(0, 8):
+			idx = i * 8 + ib
+			if idx in bits and bits[idx] == True:
+				v = v | (1 << ib)
+		fp.write(struct.pack("<B", v))

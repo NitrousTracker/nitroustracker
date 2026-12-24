@@ -206,7 +206,14 @@ $(BUILDDIR)/fonts/font_8x11.raw.o : fonts/font_8x11.png fonts/font_8x11.png.txt
 $(BUILDDIR)/fonts/font_3x5.raw.o : fonts/font_3x5.png
 	@echo $(notdir $<)
 	@$(MKDIR) -p $(@D)
-	$(V)python3 $(TOOLSDIR)/font_3x5_pack.py $< $(basename $(basename $@)).raw
+	$(V)python3 $(TOOLSDIR)/font_small_pack.py $< $(basename $(basename $@)).raw 3 5
+	$(V)$(BLOCKSDS)/tools/bin2c/bin2c $(basename $(basename $@)).raw $(@D)
+	$(V)$(CC) $(CFLAGS) -MMD -MP -c -o $(basename $(basename $@)).raw.o $(basename $(basename $@))_raw.c
+
+$(BUILDDIR)/fonts/font_4x6.raw.o : fonts/font_4x6.png
+	@echo $(notdir $<)
+	@$(MKDIR) -p $(@D)
+	$(V)python3 $(TOOLSDIR)/font_small_pack.py $< $(basename $(basename $@)).raw 4 6
 	$(V)$(BLOCKSDS)/tools/bin2c/bin2c $(basename $(basename $@)).raw $(@D)
 	$(V)$(CC) $(CFLAGS) -MMD -MP -c -o $(basename $(basename $@)).raw.o $(basename $(basename $@))_raw.c
 
