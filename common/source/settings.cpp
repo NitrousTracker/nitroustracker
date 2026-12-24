@@ -295,18 +295,21 @@ bool Settings::write(void)
 		return false;
 	}
 
-	char hstring[20], fstring[20], prevstring[20], stereostring[20], freqstring[20];
+	char hstring[20], fstring[20], prevstring[20], stereostring[20],
+	    freqstring[20];
 	handednessToString(hstring);
 	fontSizeToString(fstring);
 	boolToString(sample_preview, prevstring);
 	boolToString(stereo_output, stereostring);
 	boolToString(freq_47khz, freqstring);
-	fprintf(conf,
-	        "Samplepath = %s\nSongpath = %s\nInstrumentpath = %s\nThemepath = %s\n"
-	        "Handedness = %s\nPattern Font = %s\nSample Preview = %s\nStereo Output = %s\n"
-	        "47kHz Output = %s\nLines Per Beat = %d\n",
-	        samplepath, songpath, instpath, themepath, hstring, fstring, prevstring, stereostring,
-	        freqstring, lines_per_beat);
+	fprintf(
+	    conf,
+	    "Samplepath = %s\nSongpath = %s\nInstrumentpath = %s\nThemepath = %s\n"
+	    "Handedness = %s\nPattern Font = %s\nSample Preview = %s\nStereo "
+		"Output = %s\n"
+	    "47kHz Output = %s\nLines Per Beat = %d\n",
+	    samplepath, songpath, instpath, themepath, hstring, fstring, prevstring,
+	    stereostring, freqstring, lines_per_beat);
 	fclose(conf);
 	return true;
 }

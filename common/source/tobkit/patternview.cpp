@@ -39,9 +39,9 @@ using namespace tobkit;
 PatternView::PatternView(u16 _x, u16 _y, u16 _width, u16 _height,
                          Screen *_screen, State *_state, FontSize fontsize)
     : Widget(_x, _y, _width, _height, _screen), onMute(0), pattern(0), song(0),
-      state(_state), hscrollpos(0), lines_per_beat(8), font_size(fontsize), selection_exists(false),
-      pen_down(false), effects_visible(true), componentpos(0),
-      componentnav(false)
+      state(_state), hscrollpos(0), lines_per_beat(8), font_size(fontsize),
+      selection_exists(false), pen_down(false), effects_visible(true),
+      componentpos(0), componentnav(false)
 {
 	for (int i = 0; i < MAX_CHANNELS; ++i) {
 		mute_channels[i] = false;

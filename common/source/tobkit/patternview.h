@@ -36,9 +36,9 @@ namespace tobkit
 {
 
 // This is a hack. Will need fixing if we add more font sizes.
-#define PV_CHAR_WIDTH (4+font_size)
+#define PV_CHAR_WIDTH (4 + font_size)
 #define PV_CHAR_HEIGHT (8)
-#define PV_BORDER_WIDTH (10+(2*font_size))
+#define PV_BORDER_WIDTH (10 + (2 * font_size))
 #define PV_CELL_HEIGHT (PV_CHAR_HEIGHT)
 #define PV_CELL_NOTE_X (1)
 #define PV_CELL_NOTE_WIDTH (PV_CHAR_WIDTH * 3)
@@ -226,23 +226,23 @@ private:
 		if (cell->note == STOP_NOTE) {
 			drawChar(DOT, realx + PV_CELL_NOTE_X, realy, notecol);
 			drawChar(MINUS, realx + PV_CELL_NOTE_X + PV_CHAR_WIDTH, realy,
-			              notecol);
-			drawChar(DOT, realx + PV_CELL_NOTE_X + 2 * PV_CHAR_WIDTH,
-			              realy, notecol);
+			         notecol);
+			drawChar(DOT, realx + PV_CELL_NOTE_X + 2 * PV_CHAR_WIDTH, realy,
+			         notecol);
 		} else if (cell->note != EMPTY_NOTE) {
 			// Note
 			drawChar(notes_chars[cell->note % 12], realx + PV_CELL_NOTE_X,
-			              realy, notecol);
+			         realy, notecol);
 			if (notes_signs[cell->note % 12]) {
-				drawChar(SHARP, realx + PV_CELL_NOTE_X + PV_CHAR_WIDTH,
-				              realy, notecol);
+				drawChar(SHARP, realx + PV_CELL_NOTE_X + PV_CHAR_WIDTH, realy,
+				         notecol);
 			} else {
-				drawChar(MINUS, realx + PV_CELL_NOTE_X + PV_CHAR_WIDTH,
-				              realy, notecol);
+				drawChar(MINUS, realx + PV_CELL_NOTE_X + PV_CHAR_WIDTH, realy,
+				         notecol);
 			}
 			drawChar(GLYPH_3X5('0' + (cell->note / 12)),
-			              realx + PV_CELL_NOTE_X + 2 * PV_CHAR_WIDTH, realy,
-			              notecol);
+			         realx + PV_CELL_NOTE_X + 2 * PV_CHAR_WIDTH, realy,
+			         notecol);
 		}
 
 		// Instrument
@@ -279,19 +279,18 @@ private:
 				eff = NOTEPORTA;
 
 			if (eff != 0) {
-				drawChar(eff, realx + PV_CELL_VOL_X, realy,
-				              effectcol);
+				drawChar(eff, realx + PV_CELL_VOL_X, realy, effectcol);
 				drawChar(hex_chars[vol & 0x0F],
-				              realx + PV_CELL_VOL_X + PV_CHAR_WIDTH, realy,
-				              volumecol);
+				         realx + PV_CELL_VOL_X + PV_CHAR_WIDTH, realy,
+				         volumecol);
 			}
 		}
 
 		if (effects_visible) {
 			// Effect and effect parameter
 			if (cell->effect != NO_EFFECT)
-				drawChar(hex_chars[cell->effect], realx + PV_CELL_FX_X,
-				              realy, effectcol);
+				drawChar(hex_chars[cell->effect], realx + PV_CELL_FX_X, realy,
+				         effectcol);
 
 			if (cell->effect_param != 0x00 || cell->effect != NO_EFFECT)
 				drawHexByte(cell->effect_param,

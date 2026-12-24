@@ -52,7 +52,8 @@ enum Handedness { LEFT_HANDED, RIGHT_HANDED };
 class Settings
 {
 public:
-	Settings(char *launch_path = NULL, bool use_fat = true, tobkit::FontSize font_size = tobkit::FONTSIZE_5PX);
+	Settings(char *launch_path = NULL, bool use_fat = true,
+	         tobkit::FontSize font_size = tobkit::FONTSIZE_5PX);
 	void read(void);
 
 	Handedness getHandedness(void);

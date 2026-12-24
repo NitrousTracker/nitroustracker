@@ -202,8 +202,8 @@ void Widget::drawBigChar(u8 c, u16 cx, u16 cy, u16 color)
 	u16 drawpos = 0;
 	u8 col;
 
- 	u8 fontheight = font_8x11.height;
- 	u8 height = fontheight;
+	u8 fontheight = font_8x11.height;
+	u8 height = fontheight;
 
 	charidx = font_8x11.char_index[(u8)c + 33];
 	u8 width = font_8x11.char_widths[charidx];

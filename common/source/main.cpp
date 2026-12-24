@@ -4578,13 +4578,11 @@ __attribute__((optimize("-Os"))) void setupGUI(bool dldi_enabled)
 			settingsvisual->addRow("handedness", {rblefthanded, rbrighthanded});
 
 			rbgfont = new RadioButton::RadioButtonGroup();
-			rbsmallfont =
-				new RadioButton(0, 0, 40, 12, sub_screen, rbgfont);
+			rbsmallfont = new RadioButton(0, 0, 40, 12, sub_screen, rbgfont);
 			rbsmallfont->setCaption("3x5");
-			rbmediumfont =
-				new RadioButton(0, 0, 40, 12, sub_screen, rbgfont);
+			rbmediumfont = new RadioButton(0, 0, 40, 12, sub_screen, rbgfont);
 			rbmediumfont->setCaption("4x6");
-			rbgfont->setActive((int) settings->getFontSize());
+			rbgfont->setActive((int)settings->getFontSize());
 			rbgfont->registerChangeCallback(handlePatternFontChange);
 
 			settingsvisual->addRow("pattern font", {rbsmallfont, rbmediumfont});
@@ -4919,7 +4917,7 @@ __attribute__((optimize("-Os"))) void setupGUI(bool dldi_enabled)
 
 	pv = new PatternView(0, 0, RIGHT_SIDE_BUTTON_X(main_screen),
 	                     main_screen->getHeight(), main_screen, state,
-						settings->getFontSize());
+	                     settings->getFontSize());
 	pv->setSong(song);
 	pv->registerMuteCallback(handleMuteChannelsChanged);
 
@@ -5277,7 +5275,9 @@ int main(int argc, char *argv[])
 	bool fat_success = PlatformInitFilesystem();
 
 	char *launch_path = fat_success ? allocLaunchPath(argc, argv) : nullptr;
-	settings = new Settings(launch_path, fat_success, main_screen->getWidth() >= 288 ? FONTSIZE_6PX : FONTSIZE_5PX);
+	settings = new Settings(launch_path, fat_success,
+	                        main_screen->getWidth() >= 288 ? FONTSIZE_6PX
+	                                                       : FONTSIZE_5PX);
 	if (launch_path)
 		ntxm_free(launch_path);
 
