@@ -108,7 +108,7 @@ void printMallInfo(void)
 
 char *allocLaunchPath(int argc, char **argv)
 {
-	char *launch_path;
+	char *launch_path = nullptr;
 #if defined(NT_PLATFORM_NDS) || defined(NT_PLATFORM_3DS)
 	// parse argv[0], if present
 	if (argc >= 1 && argv != NULL && argv[0] != NULL) {
