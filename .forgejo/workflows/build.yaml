@@ -16,6 +16,9 @@ jobs:
       - name: Install dependencies
         run: apt-get update -y && apt-get install -y --no-install-recommends nodejs python3 python3-pil </dev/null
 
+      - name: Update toolchain
+        run: wf-pacman -Syu --noconfirm && wf-pacman -Su --noconfirm
+
       - name: Clone project
         uses: actions/checkout@v6
         with:
