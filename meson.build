@@ -141,6 +141,7 @@ conf_data.set('HAVE_STRLCAT', cc.has_function('strlcat', prefix : '#include <str
 conf_data.set('HAVE_STRLCPY', cc.has_function('strlcpy', prefix : '#include <string.h>'))
 
 sdl3_dep = dependency('sdl3', required: true)
+thread_dep = dependency('threads', required: true)
 add_project_arguments(
 	cc.get_supported_arguments([
 		'-Wno-unused-parameter'
@@ -176,7 +177,7 @@ nitroustracker_sources += bin2c_raw.process(font_raws)
 nitroustracker_sources += bin2c_raw.process(font_3x5_raws)
 nitroustracker_sources += bin2c_raw.process(font_4x6_raws)
 
-nitroustracker_dependencies = [sdl3_dep]
+nitroustracker_dependencies = [sdl3_dep, thread_dep]
 
 if windows_build
 	windows = import('windows')

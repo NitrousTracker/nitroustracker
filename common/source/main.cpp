@@ -25,6 +25,7 @@
 // #define SHOW_ALL_SETTINGS
 
 #include "tobkit/button.h"
+#include <pthread.h>
 #if defined(NT_PLATFORM_NDS)
 #include <fat.h>
 #include <nds.h>
@@ -1057,15 +1058,25 @@ const char *loadInstrument(const char *filename_with_path)
 	return nullptr;
 }
 
+struct SlowLoadOperationState {
+	std::function<const char *(void)> loadOp;
+	const char *result;
+	bool running;
+};
+
+void *slowLoadOperationThread(void *userdata)
+{
+	SlowLoadOperationState *state = (SlowLoadOperationState *)userdata;
+	state->result = state->loadOp();
+	state->running = false;
+	return nullptr;
+}
+
 void showSlowLoadOperation(std::function<const char *(void)> loadOp)
 {
-	// This IRQ approach occasionally causes a libc mutex deadlock.
-	// A better idea would be to use cothread_yield(); or a
-	// callback function.
-
-	// SetYtrigger(191);
-	// irqSet(IRQ_VCOUNT, updateMemoryState);
-	// irqEnable(IRQ_VCOUNT);
+	SlowLoadOperationState state;
+	state.loadOp = loadOp;
+	state.running = true;
 
 	mb = new MessageBox(sub_screen, "one moment", 0);
 	gui->registerOverlayWidget(mb, 0, SUB_SCREEN);
@@ -1073,15 +1084,25 @@ void showSlowLoadOperation(std::function<const char *(void)> loadOp)
 	mb->pleaseDraw();
 	PlatformDrawSubScreen();
 
-	const char *res = loadOp();
-	updateMemoryState(true);
+#ifdef SHOW_RAM_USAGE
+	pthread_t thread;
+	if (pthread_create(&thread, NULL, slowLoadOperationThread, &state) == 0) {
+		while (state.running) {
+			PlatformWaitVBlank();
+			updateMemoryState(false);
+		}
+		pthread_join(thread, NULL);
+	} else
+#endif
+	{
+		slowLoadOperationThread((void *)&state);
+	}
+
 	ntxm_flush_dcache();
-
 	deleteMessageBox();
+	updateMemoryState(true);
 
-	// irqDisable(IRQ_VCOUNT);
-	// irqClear(IRQ_VCOUNT);
-
+	const char *res = state.result;
 	if (res != NULL)
 		showMessage(res, true);
 }

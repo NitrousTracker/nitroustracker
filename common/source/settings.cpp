@@ -306,7 +306,7 @@ bool Settings::write(void)
 	    conf,
 	    "Samplepath = %s\nSongpath = %s\nInstrumentpath = %s\nThemepath = %s\n"
 	    "Handedness = %s\nPattern Font = %s\nSample Preview = %s\nStereo "
-		"Output = %s\n"
+	    "Output = %s\n"
 	    "47kHz Output = %s\nLines Per Beat = %d\n",
 	    samplepath, songpath, instpath, themepath, hstring, fstring, prevstring,
 	    stereostring, freqstring, lines_per_beat);
