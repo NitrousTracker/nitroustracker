@@ -78,10 +78,19 @@ DisplayManager::DisplayManager(int width, int height, float _scale,
 		windowBottom = windowTop;
 	}
 
-	// TODO: NULL checks...
+	if (windowTop == nullptr || windowBottom == nullptr) {
+		SDL_Log("SDL_CreateWindow failed: %s", SDL_GetError());
+		exit(1);
+	}
+
 	rendererTop = SDL_CreateRenderer(windowTop, nullptr);
 	rendererBottom =
 	    multiWindow ? SDL_CreateRenderer(windowBottom, nullptr) : rendererTop;
+
+	if (rendererTop == nullptr || rendererBottom == nullptr) {
+		SDL_Log("SDL_CreateRenderer failed: %s", SDL_GetError());
+		exit(1);
+	}
 
 	textureTop =
 	    SDL_CreateTexture(rendererTop, SDL_PIXELFORMAT_ABGR1555,
@@ -89,6 +98,11 @@ DisplayManager::DisplayManager(int width, int height, float _scale,
 	textureBottom = SDL_CreateTexture(rendererBottom, SDL_PIXELFORMAT_ABGR1555,
 	                                  SDL_TEXTUREACCESS_STREAMING, widthBottom,
 	                                  heightBottom);
+
+	if (textureTop == nullptr || textureBottom == nullptr) {
+		SDL_Log("SDL_CreateTexture failed: %s", SDL_GetError());
+		exit(1);
+	}
 
 	SDL_SetTextureScaleMode(textureTop, SDL_SCALEMODE_PIXELART);
 	SDL_SetTextureScaleMode(textureBottom, SDL_SCALEMODE_PIXELART);

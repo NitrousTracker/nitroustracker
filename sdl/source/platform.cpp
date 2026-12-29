@@ -54,6 +54,7 @@ bool PlatformInit(int argc, char *argv[])
 	SDL_SetAppMetadata("NitrousTracker", VERSION, "pl.asie.nitroustracker");
 
 	if (!SDL_Init(SDL_INIT_AUDIO | SDL_INIT_VIDEO | SDL_INIT_GAMEPAD)) {
+		SDL_Log("SDL_Init failed: %s", SDL_GetError());
 		return false;
 	}
 
