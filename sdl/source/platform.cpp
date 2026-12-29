@@ -16,13 +16,16 @@
 #include "platform.h"
 #include "display_manager.h"
 #include <SDL3/SDL.h>
+#include <SDL3/SDL_events.h>
+#include <SDL3/SDL_gamepad.h>
 #include <cstdint>
 #include <cstdlib>
 #include <unistd.h>
 #include <unordered_map>
 
 static DisplayManager *display;
-static std::unordered_map<SDL_Keycode, uint32_t> sdl_key_map;
+static std::unordered_map<SDL_Keycode, uint32_t> keycodeToBitMap;
+static std::unordered_map<SDL_GamepadButton, uint32_t> buttonToBitMap;
 
 bool PlatformInitFilesystem(void)
 {
@@ -46,10 +49,23 @@ bool PlatformInit(int argc, char *argv[])
 		}
 	}
 
-	sdl_key_map[SDLK_UP] = KEY_UP;
-	sdl_key_map[SDLK_LEFT] = KEY_LEFT;
-	sdl_key_map[SDLK_RIGHT] = KEY_RIGHT;
-	sdl_key_map[SDLK_DOWN] = KEY_DOWN;
+	keycodeToBitMap[SDLK_UP] = KEY_UP;
+	keycodeToBitMap[SDLK_LEFT] = KEY_LEFT;
+	keycodeToBitMap[SDLK_RIGHT] = KEY_RIGHT;
+	keycodeToBitMap[SDLK_DOWN] = KEY_DOWN;
+
+	buttonToBitMap[SDL_GAMEPAD_BUTTON_DPAD_UP] = KEY_UP;
+	buttonToBitMap[SDL_GAMEPAD_BUTTON_DPAD_LEFT] = KEY_LEFT;
+	buttonToBitMap[SDL_GAMEPAD_BUTTON_DPAD_RIGHT] = KEY_RIGHT;
+	buttonToBitMap[SDL_GAMEPAD_BUTTON_DPAD_DOWN] = KEY_DOWN;
+	buttonToBitMap[SDL_GAMEPAD_BUTTON_SOUTH] = KEY_B;
+	buttonToBitMap[SDL_GAMEPAD_BUTTON_EAST] = KEY_A;
+	buttonToBitMap[SDL_GAMEPAD_BUTTON_WEST] = KEY_Y;
+	buttonToBitMap[SDL_GAMEPAD_BUTTON_NORTH] = KEY_X;
+	buttonToBitMap[SDL_GAMEPAD_BUTTON_LEFT_SHOULDER] = KEY_L;
+	buttonToBitMap[SDL_GAMEPAD_BUTTON_RIGHT_SHOULDER] = KEY_R;
+	buttonToBitMap[SDL_GAMEPAD_BUTTON_START] = KEY_START;
+	buttonToBitMap[SDL_GAMEPAD_BUTTON_BACK] = KEY_SELECT;
 
 	SDL_SetAppMetadata("NitrousTracker", VERSION, "pl.asie.nitroustracker");
 
@@ -98,10 +114,27 @@ bool PlatformWaitVBlank(void)
 		// TODO: multi-window simultaneous touches are not handled
 		switch (event.type) {
 		case SDL_EVENT_KEY_DOWN:
-			PlatformKeysDown |= sdl_key_map[event.key.key];
+			PlatformKeysDown |= keycodeToBitMap[event.key.key];
 			break;
 		case SDL_EVENT_KEY_UP:
-			PlatformKeysUp |= sdl_key_map[event.key.key];
+			PlatformKeysUp |= keycodeToBitMap[event.key.key];
+			break;
+		case SDL_EVENT_GAMEPAD_ADDED:
+			SDL_OpenGamepad(event.gdevice.which);
+			break;
+		case SDL_EVENT_GAMEPAD_REMOVED: {
+			SDL_Gamepad *gamepad = SDL_GetGamepadFromID(event.gdevice.which);
+			if (gamepad) {
+				SDL_CloseGamepad(gamepad);
+			}
+		} break;
+		case SDL_EVENT_GAMEPAD_BUTTON_DOWN:
+			PlatformKeysDown |=
+			    buttonToBitMap[(SDL_GamepadButton)event.gbutton.button];
+			break;
+		case SDL_EVENT_GAMEPAD_BUTTON_UP:
+			PlatformKeysUp |=
+			    buttonToBitMap[(SDL_GamepadButton)event.gbutton.button];
 			break;
 		case SDL_EVENT_MOUSE_BUTTON_DOWN:
 			PlatformKeysDown |= PlatformKey_TOUCH;
