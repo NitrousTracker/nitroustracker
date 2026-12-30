@@ -31,6 +31,7 @@
 #include "ntxm/fifocommand.h"
 #include "ntxm/instrument.h"
 #include "ntxm/ntxmtools.h"
+#include "platform.h"
 #include "tools.h"
 
 using namespace tobkit;
@@ -45,8 +46,7 @@ RecordBox::RecordBox(Screen *_screen, void (*_onOk)(void),
 	         (_screen->getHeight() - RECORDBOX_HEIGHT) / 2, RECORDBOX_WIDTH,
 	         RECORDBOX_HEIGHT, _screen, true),
       recording(false), btndown(false), onOk(_onOk), onCancel(_onCancel),
-      sample(_sample), instrument(_instrument), smpidx(_smpidx),
-      sound_data(NULL)
+      sample(_sample), instrument(_instrument), smpidx(_smpidx)
 {
 	title = "sample recorder";
 
@@ -73,21 +73,10 @@ RecordBox::RecordBox(Screen *_screen, void (*_onOk)(void),
 	    new Button(x + (RECORDBOX_WIDTH - 50) / 2, y + 44, 50, 14, _screen);
 	buttoncancel->setCaption("cancel");
 	buttoncancel->registerPushCallback(_onCancel);
-
-#ifdef NT_PLATFORM_3DS
-	sound_data = (u16 *)ntxm_cmemalign(0x1000, RECORDBOX_SOUNDDATA_SIZE);
-	micInit((u8 *)sound_data, RECORDBOX_SOUNDDATA_SIZE);
-#endif
 }
 
 RecordBox::~RecordBox(void)
 {
-#ifdef NT_PLATFORM_3DS
-	micExit();
-#endif
-	if (sound_data)
-		ntxm_free(sound_data);
-
 	delete labelmsg;
 	delete labelmsg2;
 	delete labelrec;
@@ -201,25 +190,12 @@ bool RecordBox::startRecording(void)
 		if (sample != NULL)
 			instrument->setSample(smpidx, NULL); // Deletes the sample
 
-#ifdef NT_PLATFORM_3DS
-		if (R_FAILED(MICU_StartSampling(MICU_ENCODING_PCM16_SIGNED,
-		                                MICU_SAMPLE_RATE_16360, 0,
-		                                micGetSampleDataSize(), false)))
-			return false;
-#else
-		if (sound_data)
-			ntxm_free(sound_data);
-		sound_data = (u16 *)ntxm_cmalloc(RECORDBOX_SOUNDDATA_SIZE);
-		if (!sound_data)
+		frequency = RECORDBOX_SAMPLING_FREQ;
+
+		if (!PlatformMicStartRecording(RECORDBOX_SOUNDDATA_SIZE, &frequency))
 			return false;
 
-		// Start recording
-		ntxm_flush_dcache();
-#endif
-		CommandStartRecording(RECORDBOX_SAMPLING_FREQ, sound_data,
-		                      RECORDBOX_SOUNDDATA_SIZE);
 		recording = true;
-
 		draw();
 	}
 	return true;
@@ -227,63 +203,49 @@ bool RecordBox::startRecording(void)
 
 void RecordBox::stopRecording()
 {
-	debugprintf("START\n");
-	int size = CommandStopRecording();
-#ifdef NT_PLATFORM_3DS
-	size = micGetLastSampleOffset();
-	MICU_StopSampling();
-#endif
-#ifdef NT_PLATFORM_NDS
-	DC_InvalidateRange(sound_data, size);
-#endif
+	const int bytes_per_sample = 2;
+	u32 size;
+	void *sound_data = PlatformMicStopRecording(&size);
+	if (!sound_data) {
+		debugprintf("mic recording error");
+		sample = NULL;
+		onCancel();
+		return;
+	}
 
-	debugprintf("orig sample size %lu @ %d Hz\n", size / 2,
-	            RECORDBOX_SAMPLING_FREQ);
+	debugprintf("orig: %lu samples @ %lu Hz\n", size / bytes_per_sample,
+	            frequency);
 
-	// Security check
-	if (size < RECORDBOX_CROP_SAMPLES_END + RECORDBOX_CROP_SAMPLES_START) {
-#ifndef NT_PLATFORM_3DS
-		if (sound_data)
-			ntxm_free(sound_data);
-		sound_data = NULL;
-#endif
+	s32 newsize =
+	    size - ((RECORDBOX_CROP_SAMPLES_END + RECORDBOX_CROP_SAMPLES_START) *
+		        bytes_per_sample);
+	if (newsize <= 0) {
 		sample = NULL;
 		onCancel();
 		debugprintf("recorded data too small\n");
 		return;
 	}
+	memmove(sound_data,
+	        ((u8 *)sound_data) +
+	            RECORDBOX_CROP_SAMPLES_START * bytes_per_sample,
+	        newsize);
 
-	// Get pointer to sound data and shrink it beautiful
-	s32 newsize =
-	    size -
-	    RECORDBOX_CROP_SAMPLES_END *
-	        2; // Crop the end because it contains the clicking of the button
-	if (newsize < 0)
-		newsize = 0;
-#ifdef NT_PLATFORM_3DS
-	u16 *sample_data = (u16 *)ntxm_cmalloc(newsize);
-	memcpy(sample_data, sound_data, newsize);
-#else
-	u16 *sample_data = (u16 *)ntxm_crealloc(sound_data, newsize);
-	sound_data = NULL;
-#endif
-
-	//Cut the first few samples
-	if (RECORDBOX_CROP_SAMPLES_START < newsize) {
-		memmove(sample_data, sample_data + RECORDBOX_CROP_SAMPLES_START * 2,
-		        newsize - RECORDBOX_CROP_SAMPLES_START * 2);
-		newsize -= RECORDBOX_CROP_SAMPLES_START * 2;
-		sample_data = (u16 *)ntxm_crealloc(sample_data, newsize);
+	sound_data = (u16 *)ntxm_crealloc(sound_data, newsize);
+	if (!sound_data) {
+		debugprintf("mic allocation error");
+		sample = NULL;
+		onCancel();
+		return;
 	}
 
 	// takes ownership of sound_data
-	sample = new Sample(sample_data, newsize / 2, RECORDBOX_SAMPLING_FREQ);
-	debugprintf("cut sample size %lu @ %d Hz\n", newsize / 2,
-	            RECORDBOX_SAMPLING_FREQ);
+	sample = new Sample(sound_data, newsize / bytes_per_sample, frequency);
+	debugprintf("cut: %lu samples @ %lu Hz\n", newsize / bytes_per_sample,
+	            frequency);
 
 	sample->setName("rec");
 
-	//smp->cutSilence(); // Cut silence in the beginning (experiMENTAL!)
+	//smp->cutSilence(); // Cut silence in the beginning (experimental)
 
 	recording = false;
 

@@ -16,6 +16,9 @@
 #include "platform.h"
 #include <3ds.h>
 
+void *mic_data = nullptr;
+uint32_t mic_data_size = 0;
+
 bool PlatformVideoInit(void);
 void PlatformVideoExit(void);
 
@@ -34,6 +37,9 @@ bool PlatformInit(int argc, char *argv[])
 
 void PlatformExit(void)
 {
+	if (mic_data) {
+		micExit();
+	}
 	PlatformVideoExit();
 	romfsExit();
 }
@@ -98,4 +104,35 @@ void PlatformInputUpdate(void)
 void PlatformInputSetRepeat(int delay, int rate_delay)
 {
 	hidSetRepeatParameters(delay, rate_delay);
+}
+
+bool PlatformMicStartRecording(uint32_t size, uint32_t *frequency)
+{
+	if (!mic_data || mic_data_size > size) {
+		if (mic_data) {
+			micExit();
+			ntxm_free(mic_data);
+		}
+		mic_data = (u16 *)ntxm_umemalign(0x1000, size);
+		if (!mic_data) {
+			mic_data_size = 0;
+			return false;
+		}
+		micInit((u8 *)mic_data, size);
+	}
+
+	*frequency = 16364;
+	return !R_FAILED(MICU_StartSampling(MICU_ENCODING_PCM16_SIGNED,
+	                                    MICU_SAMPLE_RATE_16360, 0,
+	                                    micGetSampleDataSize(), false));
+}
+
+void *PlatformMicStopRecording(uint32_t *size)
+{
+	*size = micGetLastSampleOffset();
+	MICU_StopSampling();
+
+	u16 *sample_data = (u16 *)ntxm_cmalloc(*size);
+	memcpy(sample_data, mic_data, *size);
+	return (void *)sample_data;
 }

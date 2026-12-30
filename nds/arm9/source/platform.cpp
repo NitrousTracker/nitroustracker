@@ -14,6 +14,7 @@
  */
 
 #include "platform.h"
+#include "ntxm/fifocommand.h"
 #include <fat.h>
 #include <filesystem.h>
 #include <nds.h>
@@ -252,4 +253,29 @@ void PlatformInputUpdate(void)
 void PlatformInputSetRepeat(int delay, int rate_delay)
 {
 	keysSetRepeat(delay, rate_delay);
+}
+
+void *mic_data = nullptr;
+
+bool PlatformMicStartRecording(uint32_t size, uint32_t *frequency)
+{
+	mic_data = ntxm_umalloc(size);
+	if (!mic_data)
+		return false;
+
+	ntxm_flush_dcache();
+	CommandStartRecording(*frequency, (u16 *)mic_data, size);
+	return true;
+}
+
+void *PlatformMicStopRecording(uint32_t *size)
+{
+	*size = CommandStopRecording();
+
+	void *result = mic_data;
+	mic_data = nullptr;
+
+	DC_InvalidateRange(mic_data, *size);
+
+	return result;
 }

@@ -16,6 +16,7 @@
 #include "platform.h"
 #include "display_manager.h"
 #include <SDL3/SDL.h>
+#include <SDL3/SDL_audio.h>
 #include <SDL3/SDL_events.h>
 #include <SDL3/SDL_gamepad.h>
 #include <cstdint>
@@ -74,6 +75,7 @@ bool PlatformInit(int argc, char *argv[])
 		return false;
 	}
 
+	SDL_SetHint(SDL_HINT_AUDIO_DEVICE_SAMPLE_FRAMES, "1024");
 	SDL_SetHint(SDL_HINT_RENDER_VSYNC, "1");
 
 	display = new DisplayManager(width, height, scale, multiWindow);
@@ -228,4 +230,61 @@ void PlatformInputUpdate(void)
 
 void PlatformInputSetRepeat(int delay, int rate_delay)
 {
+}
+
+SDL_AudioStream *mic_stream = nullptr;
+void *mic_data = nullptr;
+u32 mic_data_pos;
+u32 mic_data_size;
+
+void micRecordCallback(void *userdata, SDL_AudioStream *stream,
+                       int additional_amount, int total_amount)
+{
+	u32 mic_data_remaining = mic_data_size - mic_data_pos;
+	if (additional_amount < mic_data_remaining)
+		mic_data_remaining = additional_amount;
+
+	mic_data_pos += SDL_GetAudioStreamData(
+	    mic_stream, (u8 *)mic_data + mic_data_pos, mic_data_remaining);
+}
+
+bool PlatformMicStartRecording(uint32_t size, uint32_t *frequency)
+{
+	if (mic_stream)
+		return false;
+
+	mic_data = ntxm_umalloc(size);
+	if (!mic_data)
+		return false;
+	mic_data_pos = 0;
+	mic_data_size = size;
+
+	SDL_AudioSpec spec;
+	memset(&spec, 0, sizeof(spec));
+	spec.format = SDL_AUDIO_S16;
+	spec.channels = 1;
+	spec.freq = *frequency;
+
+	mic_stream = SDL_OpenAudioDeviceStream(SDL_AUDIO_DEVICE_DEFAULT_RECORDING,
+	                                       &spec, micRecordCallback, NULL);
+	if (!mic_stream) {
+		ntxm_free(mic_data);
+		return false;
+	}
+
+	SDL_ResumeAudioStreamDevice(mic_stream);
+	return true;
+}
+
+void *PlatformMicStopRecording(uint32_t *size)
+{
+	SDL_DestroyAudioStream(mic_stream);
+	mic_stream = nullptr;
+
+	*size = mic_data_pos;
+
+	void *result = mic_data;
+	mic_data = nullptr;
+
+	return result;
 }

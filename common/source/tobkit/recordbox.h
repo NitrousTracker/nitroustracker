@@ -36,8 +36,12 @@ namespace tobkit
 
 #define RECORDBOX_WIDTH 150
 #define RECORDBOX_HEIGHT 64
+#if defined(NT_PLATFORM_SDL3)
+#define RECORDBOX_SOUNDDATA_SECONDS 32
+#else
 #define RECORDBOX_SOUNDDATA_SECONDS 8
-#ifdef NT_PLATFORM_3DS
+#endif
+#if defined(NT_PLATFORM_3DS)
 #define RECORDBOX_SAMPLING_FREQ 16364
 #define RECORDBOX_SOUNDDATA_SIZE 0x40000
 #else
@@ -84,7 +88,7 @@ private:
 	Sample *sample;
 	Instrument *instrument;
 	u8 smpidx;
-	u16 *sound_data;
+	u32 frequency;
 };
 
 }; // namespace tobkit

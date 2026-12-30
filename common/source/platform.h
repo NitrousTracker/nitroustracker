@@ -29,6 +29,20 @@ typedef u32 PlatformKeyMask;
 
 extern Screen *main_screen, *sub_screen;
 
+/**
+ * Start recording input from microphone.
+ * @param size Size of sample buffer, in bytes.
+ * @param freuqency Pointer to requested recording frequency; overwritten with actual recording frequency.
+ * @return bool True on success.
+ */
+bool PlatformMicStartRecording(uint32_t size, uint32_t *frequency);
+/**
+ * Stop recording input from microphone.
+ * @param size Returned size of sample buffer, in bytes.
+ * @return void* Ppointer to sample buffer; transfers ownership.
+ */
+void *PlatformMicStopRecording(uint32_t *size);
+
 bool PlatformInitFilesystem(void);
 bool PlatformInit(int argc, char *argv[]);
 void PlatformExit(void);
