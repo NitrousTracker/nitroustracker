@@ -42,6 +42,10 @@ bool PlatformMicStartRecording(uint32_t size, uint32_t *frequency);
  * @return void* Ppointer to sample buffer; transfers ownership.
  */
 void *PlatformMicStopRecording(uint32_t *size);
+/**
+ * Get the current approximate recording position, in bytes.
+ */
+uint32_t PlatformMicGetRecordingPosition(void);
 
 bool PlatformInitFilesystem(void);
 bool PlatformInit(int argc, char *argv[]);

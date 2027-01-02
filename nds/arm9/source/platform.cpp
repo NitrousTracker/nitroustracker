@@ -279,3 +279,9 @@ void *PlatformMicStopRecording(uint32_t *size)
 
 	return result;
 }
+
+uint32_t PlatformMicGetRecordingPosition(void)
+{
+	// TODO
+	return 0;
+}

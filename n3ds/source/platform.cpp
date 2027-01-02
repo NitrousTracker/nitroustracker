@@ -136,3 +136,8 @@ void *PlatformMicStopRecording(uint32_t *size)
 	memcpy(sample_data, mic_data, *size);
 	return (void *)sample_data;
 }
+
+uint32_t PlatformMicGetRecordingPosition(void)
+{
+	return micGetLastSampleOffset();
+}
